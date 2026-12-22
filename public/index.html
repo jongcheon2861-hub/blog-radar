@@ -942,6 +942,33 @@ tr:last-child td { border-bottom: 0; }
 .foot-links a:hover, .foot-links a:focus-visible { color: var(--key); text-decoration: underline; }
 .foot-links .sep { color: var(--faint); }
 .foot-note { margin: 0; font-size: 12px; color: var(--faint); }
+
+/* 멀티플랫폼 (네이버 · 티스토리 · 기타 웹 RSS) */
+.platform-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.pf-pill { appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--quiet); font: inherit; font-size: 12.5px; font-weight: 650; padding: 7px 13px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background .15s, color .15s, border-color .15s; }
+.pf-pill:hover { border-color: var(--key); color: var(--key); }
+.pf-pill.active { background: var(--key); border-color: var(--key); color: var(--on-key); }
+.platform-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--key-soft); color: var(--key); white-space: nowrap; }
+.platform-badge[data-platform="naver"] { background: var(--green-bg); color: var(--green); }
+.platform-badge[data-platform="tistory"] { background: var(--blue-bg); color: var(--blue); }
+.platform-badge[data-platform="web"] { background: var(--amber-bg); color: var(--amber); }
+.hero-badge-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+.summary-head-badges { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.seo-cat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 680px) { .seo-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .seo-cat-grid { grid-template-columns: minmax(0, 1fr); } }
+.seo-cat { background: var(--fill); border-radius: 12px; padding: 12px 12px 10px; display: flex; flex-direction: column; gap: 6px; }
+.seo-cat-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 13px; font-weight: 700; }
+.seo-cat-score { font-size: 15px; font-weight: 800; color: var(--key); white-space: nowrap; }
+.seo-cat-score small { font-size: 11px; color: var(--quiet); font-weight: 600; }
+.seo-cat-note { font-size: 11.5px; color: var(--quiet); line-height: 1.45; }
+.seo-meta-box { background: var(--fill); border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.55; }
+.seo-meta-box .seo-meta-label { font-size: 12px; font-weight: 700; color: var(--quiet); margin-bottom: 4px; }
+.seo-badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.seo-badge { display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--fill); color: var(--quiet); }
+.seo-badge.on { background: var(--green-bg); color: var(--green); }
+.seo-badge.warn { background: var(--amber-bg); color: var(--amber); }
+.seo-badge.off { background: var(--red-bg); color: var(--red); }
 </style>
 </head>
 <body>
@@ -959,34 +986,42 @@ tr:last-child td { border-bottom: 0; }
     <span class="head-pill">무료 진단 도구</span>
   </header>
 
+  <div class="platform-row" id="platformRow" role="tablist" aria-label="블로그 플랫폼 선택">
+    <button type="button" class="pf-pill active" data-platform="auto" role="tab" aria-selected="true">자동 감지</button>
+    <button type="button" class="pf-pill" data-platform="naver" role="tab" aria-selected="false">네이버</button>
+    <button type="button" class="pf-pill" data-platform="tistory" role="tab" aria-selected="false">티스토리</button>
+    <button type="button" class="pf-pill" data-platform="web" role="tab" aria-selected="false">기타 웹(RSS)</button>
+  </div>
+
   <form class="search-bar" id="searchForm" role="search">
-    <label class="sr-only" for="blogInput">네이버 블로그 아이디 또는 주소</label>
-    <input id="blogInput" type="text" placeholder="블로그 아이디 또는 주소 입력 (예: my-blog-id)" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200">
+    <label class="sr-only" for="blogInput">블로그 아이디 또는 주소</label>
+    <input id="blogInput" type="text" placeholder="블로그 아이디 또는 주소 입력 (네이버 · 티스토리 · 웹 RSS)" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200">
     <button type="submit" class="btn-key" id="loadBtn">
       <svg class="glyph" style="width:18px;height:18px" aria-hidden="true"><use href="#glyph-search"></use></svg>
       <span id="loadBtnLabel">조회</span>
     </button>
   </form>
-  <p class="search-help">블로그 주소를 통째로 붙여넣어도 아이디만 자동으로 찾아냅니다. 로그인이나 비밀번호는 필요 없어요.</p>
+  <p class="search-help">네이버는 아이디만, 티스토리는 이름.tistory.com, 기타 웹 블로그는 RSS·Atom 피드로 확인합니다. 로그인이나 비밀번호는 필요 없어요.</p>
 
   <div class="chip-row" id="recentChips" aria-label="즐겨찾기한 블로그"></div>
 
   <section class="hero" id="heroCard" aria-live="polite">
     <div id="heroEmpty">
-      <p class="hero-kicker">네이버 블로그 무료 노출 진단</p>
+      <p class="hero-kicker">네이버 · 티스토리 · 웹 블로그 무료 진단</p>
       <h2 class="hero-title">내 블로그 글, 지금 검색에<br>제대로 노출되고 있을까요?</h2>
-      <p class="hero-lead">블로그 아이디만 입력하면 최신 글부터 20개씩 <b>노출중 · 색인대기 · 미노출</b>을 점검하고, 본문 분량 · 이미지 · 키워드 빈도 · 마크다운 기호까지 짚어 드려요.</p>
+      <p class="hero-lead">블로그 주소만 입력하면 최신 글부터 20개씩 <b>노출중 · 색인대기 · 미노출</b>을 점검해요. 네이버 블로그는 <b>네이버 블로그 레이더 100점</b>, 티스토리·웹 블로그는 <b>구글·다음 SEO 100점</b>으로 본문·구조·메타까지 짚어 드립니다.</p>
       <div class="hero-feature-grid">
         <div class="hero-feat"><b>20개씩 전체 점검</b><span>페이지를 넘겨 모든 포스팅을 빠짐없이 확인</span></div>
         <div class="hero-feat"><b>노출중 · 색인대기 · 미노출</b><span>검색 결과 기준으로 세 가지만 깔끔하게</span></div>
-        <div class="hero-feat"><b>글 정밀진단</b><span>분량 · 이미지 · 인용구 · 키워드 · D.I.A.+ · SEO 점수</span></div>
-        <div class="hero-feat"><b>발행 전 검사</b><span>원고를 붙여넣고 미노출 위험을 미리 점검</span></div>
+        <div class="hero-feat"><b>글 정밀진단</b><span>네이버 100점 · 티스토리·웹 구글·다음 SEO 100점</span></div>
+        <div class="hero-feat"><b>발행 전 검사</b><span>네이버 원고 검사 · 티스토리·웹 SEO 사전 점검</span></div>
       </div>
     </div>
 
     <div id="heroData" class="hidden">
       <div class="hero-top">
         <div style="min-width:0">
+          <div class="hero-badge-row"><span class="platform-badge" id="heroPlatform" data-platform="naver">네이버 블로그</span></div>
           <p class="hero-blog-name" id="heroName"></p>
           <p class="hero-meta" id="heroMeta"></p>
         </div>
@@ -1064,7 +1099,7 @@ tr:last-child td { border-bottom: 0; }
     <div class="card">
       <div class="card-head">
         <h2 class="card-title">전체 포스팅 노출 점검 (20개씩)</h2>
-        <span class="card-note" id="pageStatusLabel">조회 전</span>
+        <span class="summary-head-badges"><span class="platform-badge" id="summaryPlatform" data-platform="naver">네이버 블로그</span><span class="card-note" id="pageStatusLabel">조회 전</span></span>
       </div>
       <div class="summary-strip">
         <div class="stat-tile"><div class="lbl">노출중</div><div class="val" id="cntOn" style="color:var(--green)">0</div></div>
@@ -1082,7 +1117,7 @@ tr:last-child td { border-bottom: 0; }
         <div class="empty">블로그 아이디를 입력해 조회하면 최신 글 20개가 이곳에 표시됩니다.<br>‘현재 페이지 20개 검사’를 누르면 노출 상태를 바로 확인할 수 있어요.</div>
       </div>
       <div class="pager" id="pager"></div>
-      <p class="notice">노출 상태는 검색 결과를 직접 확인해 정리한 참고용 추정 결과이며, 검색 시점과 환경에 따라 달라질 수 있습니다. 네이버 공식 지표가 아닙니다.</p>
+      <p class="notice">노출 상태는 네이버 블로그는 검색 결과를, 티스토리·웹 블로그는 페이지 응답·noindex 메타·공개 검색 노출을 확인해 정리한 참고용 추정 결과입니다. 검색 시점과 환경에 따라 달라질 수 있으며 공식 지표가 아닙니다.</p>
     </div>
 
     <div class="grid-2">
@@ -1105,7 +1140,7 @@ tr:last-child td { border-bottom: 0; }
         <h2 class="card-title">개별 포스팅 정밀 진단</h2>
         <span class="card-note" id="postNumberNote"></span>
       </div>
-      <p class="card-note">‘포스팅 점검’ 탭에서 글을 누르면 본문 분량 · 이미지 수 · 마크다운 기호 · 키워드 빈도와 D.I.A.+ / SEO 점수를 확인할 수 있어요.</p>
+      <p class="card-note">‘포스팅 점검’ 탭에서 글을 누르면 네이버 블로그는 <b>네이버 블로그 레이더 100점</b>을, 티스토리·웹 블로그는 제목 · 분량 · 문서 구조 · 링크·신뢰 · 이미지·메타 · 리치 스니펫·최신성 6개 항목의 <b>구글·다음 SEO 100점</b>을 보여 드려요.</p>
       <div class="kw-input-row">
         <input id="kwInput" type="text" placeholder="분석할 핵심 키워드 (비워 두면 제목에서 자동 추출)" maxlength="60">
         <button type="button" class="btn-key" id="reanalyzeBtn">키워드 재진단</button>
@@ -1120,7 +1155,11 @@ tr:last-child td { border-bottom: 0; }
   <section id="tab-draft" class="tab-pane hidden" role="tabpanel" aria-label="발행 전 검사">
     <div class="card">
       <h2 class="card-title">발행 전 원고 사전 검사기</h2>
-      <p class="card-note">글을 올리기 전에 제목 특수기호 · 마크다운 잔여 · 상업성 주의어 · 키워드 빈도 · 분량을 미리 점검해 미노출 위험을 줄여 보세요. 입력한 원고는 서버로 전송되지 않고 브라우저 안에서만 검사합니다.</p>
+      <div class="platform-row" id="draftModeRow" role="tablist" aria-label="발행 전 검사 모드">
+        <button type="button" class="pf-pill active" data-draft-mode="naver" role="tab" aria-selected="true">네이버 원고 검사 (100점)</button>
+        <button type="button" class="pf-pill" data-draft-mode="seo" role="tab" aria-selected="false">티스토리 · 웹 SEO 검사 (100점)</button>
+      </div>
+      <p class="card-note" id="draftModeNote">글을 올리기 전에 제목 특수기호 · 마크다운 잔여 · 상업성 주의어 · 키워드 빈도 · 분량을 미리 점검해 미노출 위험을 줄여 보세요. 입력한 원고는 서버로 전송되지 않고 브라우저 안에서만 검사합니다.</p>
       <div class="field">
         <label for="draftTitle">포스팅 제목 (한글·숫자·띄어쓰기만 45자 이내 권장)</label>
         <input id="draftTitle" type="text" placeholder="예: 2027년 1월 국민연금 보험료율 인상 월급 7500원 더 빠진다" maxlength="200">
@@ -1136,6 +1175,10 @@ tr:last-child td { border-bottom: 0; }
       <div class="field">
         <label for="draftImgs">삽입 예정 이미지 수</label>
         <input id="draftImgs" type="number" min="0" max="50" value="5" style="max-width:140px">
+      </div>
+      <div class="field hidden" id="draftMetaField">
+        <label for="draftMeta">메타 설명 (meta description · 120~155자 권장)</label>
+        <input id="draftMeta" type="text" placeholder="검색 결과에 보여질 설명을 입력하세요 (비우면 본문의 meta 태그에서 자동 확인)" maxlength="320">
       </div>
       <div id="draftResult"></div>
     </div>
@@ -2032,6 +2075,19 @@ tr:last-child td { border-bottom: 0; }
   const COMMERCIAL_WORDS = ["무료", "최저가", "공짜", "100%", "보장", "수익", "상담", "문의", "전화", "클릭", "지금 바로", "마감 임박", "특가", "이벤트", "대박", "무조건"];
   const SPECIAL_RE = /[^\w\sㄱ-ㅎㅏ-ㅣ가-힣]/g;
   const GUIDE_IDS = ["guide-1", "guide-2", "guide-3", "guide-4", "guide-5", "guide-6", "guide-7", "guide-8", "guide-9", "guide-10", "guide-11"];
+  const PLATFORM_LABELS = { naver: "네이버 블로그", tistory: "티스토리", web: "웹 블로그" };
+  const PLATFORM_PLACEHOLDERS = {
+    auto: "블로그 아이디 또는 주소 입력 (네이버 · 티스토리 · 웹 RSS)",
+    naver: "네이버 블로그 아이디 또는 주소 (예: my-blog-id)",
+    tistory: "티스토리 주소 또는 이름 (예: my-blog.tistory.com)",
+    web: "웹 블로그 주소 (예: https://myblog.com)",
+  };
+  const DRAFT_NOTES = {
+    naver: "글을 올리기 전에 제목 특수기호 · 마크다운 잔여 · 상업성 주의어 · 키워드 빈도 · 분량을 미리 점검해 미노출 위험을 줄여 보세요. 입력한 원고는 서버로 전송되지 않고 브라우저 안에서만 검사합니다.",
+    seo: "티스토리 · 웹 블로그 발행 전 원고를 구글·다음 SEO 100점 기준(제목 · 분량 · H2/표/목차 · 링크 · 메타·이미지 · FAQPage JSON-LD·최신성)으로 점검합니다. HTML을 그대로 붙여넣으면 H2 · table · TOC · JSON-LD를 자동으로 읽고, 입력한 내용은 서버로 전송되지 않습니다.",
+  };
+  const DRAFT_HUMAN_WORDS = ["직접", "체감", "후기", "해봤", "해 보았", "경험", "솔직", "제 생각", "개인적으로", "실제로", "느꼈", "주의하세요", "추천드", "비교해", "판단", "꿀팁", "노하우", "현실", "함정", "꼭 확인", "살펴보", "생각해", "제 기준", "내 기준"];
+  const OFFICIAL_LINK_RE = /(\.go\.kr|\.or\.kr|\.gov|\.gov\.uk|\.edu|\.ac\.kr|\.ac\.jp|\.go\.jp|\.int)(\/|$|:)/i;
 
   /* 등급 로드맵 (10단계 · 참고용 추정) — api/index.py 의 GRADE_TIERS 와 같은 이름·점수 구간 사용 */
   const TIER_LADDER = [
@@ -2110,11 +2166,29 @@ tr:last-child td { border-bottom: 0; }
   let selectedPost = null;
   let checking = false;
   let tierState = null;
+  let selectedPlatform = "auto";
+  let draftMode = "naver";
 
   const $ = (id) => document.getElementById(id);
 
   function esc(s) {
     return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  /* ---------- 플랫폼 (네이버 · 티스토리 · 기타 웹) ---------- */
+  function platformLabel(p) {
+    return PLATFORM_LABELS[p] || "블로그";
+  }
+
+  function setPlatformBadge(el, platform) {
+    if (!el) return;
+    el.textContent = platformLabel(platform);
+    el.dataset.platform = platform || "naver";
+  }
+
+  function updatePlatformPlaceholder() {
+    const inp = $("blogInput");
+    if (inp) inp.placeholder = PLATFORM_PLACEHOLDERS[selectedPlatform] || PLATFORM_PLACEHOLDERS.auto;
   }
 
   /* ---------- 즐겨찾기 ---------- */
@@ -2157,8 +2231,11 @@ tr:last-child td { border-bottom: 0; }
 
   function renderHero() {
     if (!currentBlog) return;
+    const plat = currentBlog.platform || "naver";
+    setPlatformBadge($("heroPlatform"), plat);
+    setPlatformBadge($("summaryPlatform"), plat);
     $("heroName").textContent = currentBlog.blog_title || currentBlog.blog_id;
-    $("heroMeta").textContent = `${currentBlog.blog_id} · 총 ${totalCount.toLocaleString()}개 포스팅`;
+    $("heroMeta").textContent = `${currentBlog.blog_id} · 총 ${totalCount.toLocaleString()}개 포스팅${plat === "naver" ? "" : " · RSS 기준"}`;
 
     tierState = computeTierState();
 
@@ -2629,7 +2706,8 @@ tr:last-child td { border-bottom: 0; }
     $("loadBtnLabel").textContent = "조회 중";
     showHeroError("");
     try {
-      const resp = await fetch(`/api/blog?id=${encodeURIComponent(id)}${force ? "&force=1" : ""}`);
+      const platParam = selectedPlatform || "auto";
+      const resp = await fetch(`/api/blog?id=${encodeURIComponent(id)}&platform=${encodeURIComponent(platParam)}${force ? "&force=1" : ""}`);
       const json = await resp.json().catch(() => ({ ok: false, error: "응답을 읽을 수 없어요. 잠시 후 다시 시도해 주세요." }));
       if (!json.ok) {
         showHeroError(json.error || "블로그를 조회하지 못했어요. 아이디를 확인해 주세요.");
@@ -2642,7 +2720,7 @@ tr:last-child td { border-bottom: 0; }
       totalCount = currentBlog.total_count || currentPosts.length;
       indexResults = {};
       $("progressCard").classList.add("hidden");
-      $("blogInput").value = currentBlog.blog_id;
+      $("blogInput").value = currentBlog.platform === "web" ? (currentBlog.display_url || currentBlog.blog_id) : currentBlog.blog_id;
       $("heroEmpty").classList.add("hidden");
       $("heroData").classList.remove("hidden");
       renderFavChips();
@@ -2650,7 +2728,7 @@ tr:last-child td { border-bottom: 0; }
       renderOverview();
       renderPosts();
       try {
-        history.replaceState(null, "", "?id=" + encodeURIComponent(currentBlog.blog_id) + (location.hash || ""));
+        history.replaceState(null, "", "?id=" + encodeURIComponent(currentBlog.blog_id) + "&platform=" + encodeURIComponent(currentBlog.platform || "auto") + (location.hash || ""));
       } catch (e) {}
     } catch (e) {
       showHeroError("네트워크 연결을 확인한 뒤 잠시 후 다시 시도해 주세요.");
@@ -2664,7 +2742,9 @@ tr:last-child td { border-bottom: 0; }
     if (!currentBlog || checking) return;
     $("postList").innerHTML = `<div class="empty">${page}페이지 글 20개를 불러오는 중...</div>`;
     try {
-      const resp = await fetch(`/api/posts?id=${encodeURIComponent(currentBlog.blog_id)}&page=${page}`);
+      const plat = currentBlog.platform || "naver";
+      const site = currentBlog.display_url ? `&site=${encodeURIComponent(currentBlog.display_url)}` : "";
+      const resp = await fetch(`/api/posts?id=${encodeURIComponent(currentBlog.blog_id)}&platform=${encodeURIComponent(plat)}${site}&page=${page}`);
       const json = await resp.json();
       if (!json.ok) {
         $("postList").innerHTML = `<div class="empty">${esc(json.error || "불러오기 실패")}</div>`;
@@ -2697,13 +2777,15 @@ tr:last-child td { border-bottom: 0; }
         title: p.title,
         is_fresh: p.is_fresh,
         search_yn: p.search_yn,
+        url: p.url || "",
+        ts: p.ts || 0,
       }));
       $("progressText").textContent = `${currentPage}페이지 노출 확인 중... (${done}/${targets.length})`;
       try {
         const resp = await fetch("/api/check-index", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ blog_id: currentBlog.blog_id, items: chunk }),
+          body: JSON.stringify({ blog_id: currentBlog.blog_id, platform: currentBlog.platform || "naver", items: chunk }),
         });
         const json = await resp.json();
         if (json.ok && json.results) {
@@ -2724,13 +2806,83 @@ tr:last-child td { border-bottom: 0; }
     $("checkPageBtn").disabled = false;
   }
 
+  /* ---------- 구글·다음 SEO 100점 (티스토리 · 웹 블로그) ---------- */
+  function renderSeoScorecard(d) {
+    const cats = d.categories || [];
+    const catHtml = cats.map((c) => `
+      <div class="seo-cat">
+        <div class="seo-cat-top"><span>${esc(c.name)}</span><span class="seo-cat-score">${c.score}<small>/${c.max}</small></span></div>
+        <div class="progress-wrap"><div class="progress-bar" style="width:${c.pct}%"></div></div>
+        <div class="seo-cat-note">${c.pct}% · ${c.max}점 중 ${c.score}점</div>
+      </div>`).join("");
+
+    const badge = (cls, text) => `<span class="seo-badge ${cls}">${esc(text)}</span>`;
+    const jsonldBadge = d.has_faq_jsonld ? badge("on", "FAQPage JSON-LD")
+      : (d.has_article_jsonld ? badge("warn", "Article JSON-LD · FAQPage 없음") : badge("off", "JSON-LD 없음"));
+    const tocBadge = d.toc ? badge("on", "TOC 목차 앵커" + (d.toc_anchor_count ? ` ${d.toc_anchor_count}` : "")) : badge("warn", "TOC 목차 없음");
+    const altBadge = d.img_count ? (d.img_alt_rate >= 80 ? badge("on", `alt 채움률 ${d.img_alt_rate}% (${d.img_alt_count}/${d.img_count})`) : badge("warn", `alt 채움률 ${d.img_alt_rate}% (${d.img_alt_count}/${d.img_count})`)) : badge("warn", "이미지 없음");
+    const linkBadge = badge(d.internal_link_count >= 3 ? "on" : "warn", `내부링크 ${d.internal_link_count} · 외부 ${d.external_link_count} · 공식 출처 ${d.official_link_count}`);
+    const freshBadge = d.freshness_signal ? badge("on", "기준일·수정일 신호") : badge("warn", "최신성 신호 없음");
+    const robotsBadge = d.robots_noindex ? badge("off", "robots noindex") : badge("on", "noindex 없음");
+    const headingBadge = badge(d.heading_count >= 4 ? "on" : "warn", `H2 ${d.h2_count} · H3 ${d.h3_count} · 표 ${d.table_count}`);
+
+    const fixHtml = (d.fixes || []).map((m) => `<div class="chk-item warn"><b>수정</b><span>${esc(m)}</span></div>`).join("");
+    const checksHtml = (d.checks || []).map((c) => `
+      <div class="chk-item ${c.ok ? "ok" : "warn"}">
+        <b>${c.ok ? "통과" : "수정"}</b>
+        <span><b style="font-weight:700">${esc(c.label)}</b>${c.max ? ` (${c.score}/${c.max}점)` : ""} — ${esc(c.detail)}</span>
+      </div>`).join("");
+    const metaPreview = d.meta_description
+      ? esc(d.meta_description)
+      : "meta description이 없어요. 검색 결과에 보여질 120~155자 설명을 추가해 주세요.";
+
+    return `
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div>
+          <div style="font-size:16px;font-weight:700;line-height:1.4">${esc(d.title || "(제목 없음)")}</div>
+          <div style="margin-top:4px;font-size:13px;color:var(--quiet)">구글·다음 SEO 100점 · 추정 등급 ${esc(d.grade)} · 핵심 키워드 ‘${esc(d.target_kw || "-")}’${d.kw_auto ? " (제목 자동 추출)" : ""} · 제목 ${d.kw_title_count}회 / 본문 ${d.kw_body_count}회</div>
+        </div>
+        <div class="summary-strip-4">
+          <div class="stat-tile"><div class="lbl">SEO 100점</div><div class="val">${d.total_score}</div></div>
+          <div class="stat-tile"><div class="lbl">글자(공백제외)</div><div class="val">${Number(d.chars_no_space || 0).toLocaleString()}</div></div>
+          <div class="stat-tile"><div class="lbl">소제목 H2/H3</div><div class="val">${d.h2_count} / ${d.h3_count}</div></div>
+          <div class="stat-tile"><div class="lbl">이미지 · alt</div><div class="val">${d.img_count}장 · ${d.img_alt_rate}%</div></div>
+        </div>
+        <div class="seo-cat-grid">${catHtml}</div>
+        <div class="seo-meta-box">
+          <div class="seo-meta-label">meta description 미리보기 · ${d.meta_desc_len}자 (권장 120~155자)</div>
+          <div>${metaPreview}</div>
+        </div>
+        <div class="seo-badge-row">
+          ${jsonldBadge}${tocBadge}${headingBadge}${altBadge}${linkBadge}${freshBadge}${robotsBadge}
+        </div>
+        <div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:8px">바로잡을 점검 체크리스트 (${(d.fixes || []).length}건)</div>
+          <div class="chk-list">${fixHtml || `<div class="chk-item ok">주요 감점 요소가 없어요. 지금 구성을 유지해 보세요.</div>`}</div>
+        </div>
+        <div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:8px">항목별 상세 점검 (${(d.checks || []).length}항목)</div>
+          <div class="chk-list">${checksHtml}</div>
+        </div>
+      </div>
+    `;
+  }
+
   async function analyzePost(logNo, kw) {
     if (!currentBlog) return;
     const body = $("postAnalysisBody");
-    $("postNumberNote").textContent = `글 번호 ${logNo}`;
-    body.innerHTML = `<div class="empty">본문과 키워드·이미지·D.I.A.+ 지표를 분석하고 있어요...</div>`;
+    const plat = currentBlog.platform || "naver";
+    const post = currentPosts.find((x) => String(x.log_no) === String(logNo)) || (selectedPost && String(selectedPost.log_no) === String(logNo) ? selectedPost : null);
+    const postUrl = post && post.url ? post.url : "";
+    $("postNumberNote").textContent = plat === "naver" ? `글 번호 ${logNo}` : `구글·다음 SEO 100점 · 글 번호 ${logNo}`;
+    body.innerHTML = plat === "naver"
+      ? `<div class="empty">본문과 키워드·이미지·D.I.A.+ 지표를 분석하고 있어요...</div>`
+      : `<div class="empty">본문 구조와 메타·구조화 데이터를 분석해 구글·다음 SEO 100점을 계산하고 있어요...</div>`;
     try {
-      const resp = await fetch(`/api/post?blog_id=${encodeURIComponent(currentBlog.blog_id)}&log_no=${encodeURIComponent(logNo)}&kw=${encodeURIComponent(kw || "")}`);
+      const qs = new URLSearchParams({ blog_id: currentBlog.blog_id, log_no: String(logNo || ""), kw: kw || "", platform: plat });
+      if (postUrl) qs.set("url", postUrl);
+      if (currentBlog.display_url) qs.set("site", currentBlog.display_url);
+      const resp = await fetch(`/api/post?${qs.toString()}`);
       const json = await resp.json();
       if (!json.ok) {
         body.innerHTML = `<div class="chk-item bad">${esc(json.error || "분석 실패")}</div>`;
@@ -2738,6 +2890,11 @@ tr:last-child td { border-bottom: 0; }
       }
       const d = json.data;
       $("kwInput").value = d.target_kw || "";
+
+      if (d.seo_profile === "google_daum") {
+        body.innerHTML = renderSeoScorecard(d);
+        return;
+      }
 
       const issueHtml = d.issues.map((m) => `<div class="chk-item warn"><b>수정</b><span>${esc(m)}</span></div>`).join("");
       const passHtml = d.passed.map((m) => `<div class="chk-item ok"><b>통과</b><span>${esc(m)}</span></div>`).join("");
@@ -2782,7 +2939,136 @@ tr:last-child td { border-bottom: 0; }
   }
 
   /* ---------- 발행 전 검사 (브라우저 안에서만 계산) ---------- */
+  function decodeEntities(s) {
+    return String(s || "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  }
+
+  function runDraftSeoCheck() {
+    const title = ($("draftTitle").value || "").trim();
+    const kws = ($("draftKw").value || "").split(",").map((s) => s.trim()).filter(Boolean);
+    const rawBody = $("draftBody").value || "";
+    const imgsInput = parseInt($("draftImgs").value || "0", 10) || 0;
+    const metaInput = ($("draftMeta").value || "").trim();
+    const items = [];
+    let score = 0;
+
+    if (!title && !rawBody) {
+      $("draftResult").innerHTML = "";
+      return;
+    }
+
+    const h2Count = (rawBody.match(/<h2\b/gi) || []).length + (rawBody.match(/^##\s+/gm) || []).length;
+    const h3Count = (rawBody.match(/<h3\b/gi) || []).length + (rawBody.match(/^###\s+/gm) || []).length;
+    const headingCount = h2Count + h3Count;
+    const tableCount = (rawBody.match(/<table\b/gi) || []).length;
+    const tocAnchors = (rawBody.match(/<a\b[^>]*href\s*=\s*["']#[^"']+["']/gi) || []).length;
+    const tocClass = /class\s*=\s*["'][^"']*toc[^"']*["']/i.test(rawBody);
+    const toc = tocAnchors >= 2 || (tocClass && tocAnchors >= 1);
+    const linkTags = rawBody.match(/<a\b[^>]*href\s*=\s*["']https?:\/\/[^"']+["']/gi) || [];
+    const externalLinks = linkTags.length;
+    const officialLinks = linkTags.filter((t) => OFFICIAL_LINK_RE.test(t)).length;
+    const imgTags = (rawBody.match(/<img\b[^>]*>/gi) || []).length;
+    const imgCount = Math.max(imgsInput, imgTags);
+    const imgAltCount = (rawBody.match(/<img\b[^>]*\balt\s*=\s*["'][^"']+["'][^>]*>/gi) || []).length;
+    const imgAltRate = imgTags ? Math.round((imgAltCount * 100) / imgTags) : null;
+    const plain = decodeEntities(rawBody.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+    const noSpace = plain.replace(/\s+/g, "").length;
+    const jsonLdFaq = /"@type"\s*:\s*"FAQPage"/i.test(rawBody) || /application\/ld\+json[\s\S]{0,2000}FAQPage/i.test(rawBody);
+    const jsonLdArticle = /"@type"\s*:\s*"(?:Article|BlogPosting|NewsArticle)"/i.test(rawBody);
+    const freshness = /기준일|업데이트|수정일|최종\s*수정|최종\s*업데이트/i.test(plain);
+    const humanHits = DRAFT_HUMAN_WORDS.filter((w) => plain.includes(w));
+    const metaTag = rawBody.match(/<meta\b[^>]*name\s*=\s*["']description["'][^>]*content\s*=\s*["']([^"']*)["']/i);
+    const metaDesc = metaInput || (metaTag ? decodeEntities(metaTag[1]).trim() : "");
+    const metaLen = metaDesc.length;
+
+    // 제목 (10점)
+    if (title.length >= 12 && title.length <= 45) { score += 6; items.push(["ok", `제목 길이 양호 (${title.length}자, 권장 12~45자)`]); }
+    else if (title.length > 0) { score += 3; items.push(["warn", `제목 ${title.length}자 → 12~45자 권장`]); }
+    const kw = kws[0] || "";
+    if (kw) {
+      const pos = title.indexOf(kw);
+      if (pos >= 0 && pos <= Math.max(10, Math.floor(title.length * 0.45))) { score += 4; items.push(["ok", `핵심 키워드 ‘${kw}’ 제목 앞부분 배치`]); }
+      else if (pos >= 0) { score += 2; items.push(["warn", `핵심 키워드 ‘${kw}’ 제목 뒤쪽 → 앞쪽 배치 권장`]); }
+      else { items.push(["warn", `핵심 키워드 ‘${kw}’가 제목에 없음`]); }
+    } else { items.push(["warn", "타깃 핵심 키워드를 입력하면 제목·본문 배치를 점검해 드려요."]); }
+
+    // 분량 (20점)
+    if (noSpace >= 2500 && noSpace <= 5000) { score += 20; items.push(["ok", `분량 충분 (공백 제외 ${noSpace.toLocaleString()}자)`]); }
+    else if (noSpace >= 2000) { score += 17; items.push(["ok", `분량 2,000자 이상 충족 (${noSpace.toLocaleString()}자 · 권장 2,500~5,000자)`]); }
+    else if (noSpace >= 1500) { score += 12; items.push(["warn", `분량 ${noSpace.toLocaleString()}자 → 2,000자 이상 권장`]); }
+    else if (noSpace >= 500) { score += 6; items.push(["bad", `분량 부족 (${noSpace.toLocaleString()}자 → 2,000자 이상 권장)`]); }
+    else { items.push(["bad", `분량 매우 부족 (${noSpace.toLocaleString()}자 → 2,000자 이상 권장)`]); }
+
+    // 문서 구조 (20점)
+    if (headingCount >= 4) { score += 8; items.push(["ok", `H2/H3 소제목 ${headingCount}개 (권장 4개 이상)`]); }
+    else if (headingCount >= 2) { score += 5; items.push(["warn", `H2/H3 소제목 ${headingCount}개 → 4개 이상 권장`]); }
+    else if (headingCount === 1) { score += 3; items.push(["warn", "H2/H3 소제목 1개 → 4개 이상 권장"]); }
+    else { items.push(["warn", "H2/H3 소제목 없음 → 4개 이상 나누기 권장"]); }
+    if (tableCount >= 1) { score += 6; items.push(["ok", `표(table) ${tableCount}개`]); }
+    else { items.push(["warn", "표(table) 없음 → 핵심 비교·수치를 표 1개 이상으로 정리 권장"]); }
+    if (toc) { score += 6; items.push(["ok", "클릭형 목차(TOC) 앵커 링크 확인"]); }
+    else { items.push(["warn", "클릭형 목차(TOC) 없음 → 제목 앵커 링크 목차 추가 권장"]); }
+
+    // 링크·신뢰 (15점)
+    if (externalLinks >= 3) { score += 8; items.push(["ok", `링크 ${externalLinks}개 (내부링크 포함 3개 이상 권장)`]); }
+    else if (externalLinks >= 1) { score += 4; items.push(["warn", `링크 ${externalLinks}개 → 관련 내부링크 3개 이상 + 공식 출처 링크 권장`]); }
+    else { items.push(["warn", "링크 없음 → 같은 도메인 내부링크 3개 이상, 공식 출처 링크 1개 이상 권장"]); }
+    if (officialLinks >= 1) { score += 7; items.push(["ok", `외부 공식 출처 링크 ${officialLinks}개`]); }
+    else if (externalLinks >= 1) { score += 4; items.push(["warn", "공식 출처 링크 없음 → 정부·공공기관 등 공식 출처 링크 권장"]); }
+    else { items.push(["warn", "외부 공식 출처 링크 없음"]); }
+
+    // 이미지·메타 (15점)
+    if (metaLen >= 120 && metaLen <= 155) { score += 6; items.push(["ok", `meta description ${metaLen}자 (권장 120~155자)`]); }
+    else if (metaLen >= 80 && metaLen <= 200) { score += 4; items.push(["warn", `meta description ${metaLen}자 → 120~155자 권장`]); }
+    else if (metaLen > 0) { score += 2; items.push(["warn", `meta description ${metaLen}자 → 120~155자 권장`]); }
+    else { items.push(["warn", "meta description 없음 → 120~155자 설명 입력 권장"]); }
+    if (imgCount >= 3) { score += 5; items.push(["ok", `이미지 ${imgCount}장 (권장 3장 이상)`]); }
+    else if (imgCount >= 1) { score += 3; items.push(["warn", `이미지 ${imgCount}장 → 3장 이상 권장`]); }
+    else { items.push(["warn", "이미지 없음 → 3장 이상 권장"]); }
+    if (imgAltRate !== null) {
+      if (imgAltRate >= 80) { score += 4; items.push(["ok", `이미지 alt 채움률 ${imgAltRate}% (${imgAltCount}/${imgTags})`]); }
+      else { score += imgAltRate >= 50 ? 2 : 0; items.push(["warn", `이미지 alt 채움률 ${imgAltRate}% (${imgAltCount}/${imgTags}) → 80% 이상 권장`]); }
+    } else {
+      items.push(["warn", "붙여넣은 HTML에 <img> 태그가 없어 alt 채움률을 확인할 수 없어요."]);
+    }
+
+    // 리치 스니펫·최신성 (20점)
+    if (jsonLdFaq) { score += 8; items.push(["ok", "FAQPage JSON-LD 있음"]); }
+    else if (jsonLdArticle) { score += 5; items.push(["warn", "Article 계열 JSON-LD만 있음 → FAQPage JSON-LD 추가 권장"]); }
+    else { items.push(["warn", "JSON-LD 없음 → FAQPage(또는 Article) 구조화 데이터 추가 권장"]); }
+    if (freshness) { score += 6; items.push(["ok", "기준일·업데이트·수정일 최신성 신호 확인"]); }
+    else { items.push(["warn", "기준일·수정일 표기 없음 → '기준일' 날짜 표기 권장"]); }
+    if (humanHits.length >= 3) { score += 6; items.push(["ok", `사람 관점·실전 판단 표현 ${humanHits.length}종 (${humanHits.slice(0, 4).join(", ")})`]); }
+    else if (humanHits.length >= 1) { score += 3; items.push(["warn", `사람 관점 표현 ${humanHits.length}종 → 2~3곳 더 보강 권장`]); }
+    else { items.push(["warn", "사람 관점·실전 판단 표현 없음 → '직접 써보니' 같은 문장 2~3곳 권장"]); }
+
+    $("draftResult").innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
+        <div class="stat-tile" style="display:flex;justify-content:space-between;align-items:center">
+          <span class="lbl" style="font-size:13.5px;font-weight:600">구글·다음 SEO 100점 (발행 전 예상)</span>
+          <span class="val" style="font-size:24px">${Math.min(100, score)}점</span>
+        </div>
+        <div class="chk-list">
+          ${items.map(([t, m]) => `<div class="chk-item ${t}">${esc(m)}</div>`).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function setDraftMode(mode) {
+    draftMode = mode === "seo" ? "seo" : "naver";
+    $("draftModeRow").querySelectorAll("[data-draft-mode]").forEach((b) => {
+      const on = b.dataset.draftMode === draftMode;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    $("draftMetaField").classList.toggle("hidden", draftMode !== "seo");
+    $("draftModeNote").textContent = DRAFT_NOTES[draftMode];
+    runDraftCheck();
+  }
+
   function runDraftCheck() {
+    if (draftMode === "seo") { runDraftSeoCheck(); return; }
     const title = ($("draftTitle").value || "").trim();
     const kws = ($("draftKw").value || "").split(",").map((s) => s.trim()).filter(Boolean);
     const body = $("draftBody").value || "";
@@ -2862,6 +3148,21 @@ tr:last-child td { border-bottom: 0; }
     e.preventDefault();
     fetchBlog($("blogInput").value, false);
   });
+  $("platformRow").querySelectorAll("[data-platform]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedPlatform = btn.dataset.platform;
+      $("platformRow").querySelectorAll("[data-platform]").forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      updatePlatformPlaceholder();
+      $("blogInput").focus();
+    });
+  });
+  $("draftModeRow").querySelectorAll("[data-draft-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => setDraftMode(btn.dataset.draftMode));
+  });
   $("checkPageBtn").addEventListener("click", checkCurrentPage);
   $("goGrowthBtn").addEventListener("click", () => {
     switchTab("growth");
@@ -2896,7 +3197,7 @@ tr:last-child td { border-bottom: 0; }
   $("reanalyzeBtn").addEventListener("click", () => {
     if (selectedPost) analyzePost(selectedPost.log_no, $("kwInput").value);
   });
-  ["draftTitle", "draftKw", "draftBody", "draftImgs"].forEach((id) => {
+  ["draftTitle", "draftKw", "draftBody", "draftImgs", "draftMeta"].forEach((id) => {
     $(id).addEventListener("input", runDraftCheck);
   });
   document.querySelectorAll("[data-guide-back]").forEach((btn) => {
@@ -2915,12 +3216,23 @@ tr:last-child td { border-bottom: 0; }
   syncGuideFromHash();
   renderTierUI();
   renderMissions();
+  updatePlatformPlaceholder();
   let missionDay = kstDateStr(0);
   setInterval(() => {
     const d = kstDateStr(0);
     if (d !== missionDay) { missionDay = d; renderMissions(); }
   }, 30000);
   const params = new URLSearchParams(location.search);
+  const queryPlatform = (params.get("platform") || "").toLowerCase();
+  if (["auto", "naver", "tistory", "web"].includes(queryPlatform)) {
+    selectedPlatform = queryPlatform;
+    $("platformRow").querySelectorAll("[data-platform]").forEach((b) => {
+      const on = b.dataset.platform === selectedPlatform;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    updatePlatformPlaceholder();
+  }
   const queryId = params.get("id");
   if (queryId) {
     $("blogInput").value = queryId;
