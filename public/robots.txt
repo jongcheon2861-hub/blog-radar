@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# [배포 전 교체] your-domain.example 을 실제 도메인으로 바꿔 주세요.
+Sitemap: https://your-domain.example/sitemap.xml

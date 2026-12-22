@@ -1,0 +1,2932 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>블로그 레이더 | 네이버 블로그 노출 점검 · SEO 무료 진단</title>
+<meta name="description" content="네이버 블로그 아이디만 입력하면 최신 글 20개씩 노출중·색인대기·미노출 상태를 점검하고, 본문 분량·이미지·키워드 빈도·마크다운 기호·D.I.A.+ 지표까지 무료로 진단합니다.">
+<meta name="keywords" content="블로그 레이더, 네이버 블로그 노출 점검, 블로그 SEO 진단, 색인대기, 미노출 원인, 핵심 키워드 빈도, 롱테일 키워드, 발행 전 검사, D.I.A. 체크리스트">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2563EB">
+<!-- [배포 전 교체] 아래 canonical · og:url · og:image 주소의 your-domain.example 을 실제 도메인으로 바꿔 주세요. -->
+<link rel="canonical" href="https://your-domain.example/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="블로그 레이더">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="블로그 레이더 | 네이버 블로그 노출 점검 · SEO 무료 진단">
+<meta property="og:description" content="최신 글 20개씩 노출중·색인대기·미노출을 점검하고, 본문 분량·이미지·키워드·마크다운 기호·D.I.A.+ 지표를 무료로 진단합니다.">
+<meta property="og:url" content="https://your-domain.example/">
+<meta property="og:image" content="https://your-domain.example/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="블로그 레이더 | 네이버 블로그 노출 점검 · SEO 무료 진단">
+<meta name="twitter:description" content="최신 글 20개씩 노출중·색인대기·미노출을 점검하고, 본문 분량·이미지·키워드·마크다운 기호·D.I.A.+ 지표를 무료로 진단합니다.">
+<meta name="twitter:image" content="https://your-domain.example/og-cover.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "블로그 레이더",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "네이버 블로그의 글 노출 상태(노출중·색인대기·미노출)와 본문 SEO 지표를 무료로 진단하는 도구",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+
+<!-- =====================================================================
+     [광고 설정] AD_CONFIG — 이 블록 하나만 채우면 광고가 켜집니다.
+     · 비워 두면 광고 영역은 자동으로 숨겨지고 외부 스크립트도 불러오지 않습니다.
+     · Google AdSense : adsense.client 에 "ca-pub-..." + adsense.slots 에 슬롯 ID
+     · Kakao AdFit    : adfit.units 에 광고 단위 ID ("DAN-...")
+     · 같은 위치에 둘 다 있으면 AdSense 를 먼저 사용합니다.
+     ===================================================================== -->
+<script>
+window.AD_CONFIG = {
+  adsense: {
+    client: "",            // 예: "ca-pub-0000000000000000"
+    slots: {
+      top: "",             // 본문 상단 배너 (예: "1234567890")
+      bottom: "",          // 본문 하단 배너
+      guide: ""            // 가이드 · 칼럼 탭 하단
+    }
+  },
+  adfit: {
+    units: {
+      top: "",             // 예: "DAN-0000000000000000"
+      bottom: "",
+      guide: ""
+    }
+  }
+};
+</script>
+
+<style>
+:root {
+  --ground: #F3F6FB;
+  --card: #FFFFFF;
+  --fill: #EEF2F7;
+  --line: #E2E8F0;
+  --text: #0F172A;
+  --quiet: #526075;
+  --faint: #94A3B8;
+  --key: #2563EB;
+  --key-soft: rgba(37, 99, 235, 0.10);
+  --on-key: #FFFFFF;
+  --green: #059669;
+  --green-bg: rgba(5, 150, 105, 0.11);
+  --amber: #B45309;
+  --amber-bg: rgba(217, 119, 6, 0.12);
+  --red: #DC2626;
+  --red-bg: rgba(220, 38, 38, 0.10);
+  --blue: #0284C7;
+  --blue-bg: rgba(2, 132, 199, 0.11);
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0C1220;
+    --card: #151E30;
+    --fill: rgba(255, 255, 255, 0.06);
+    --line: rgba(255, 255, 255, 0.09);
+    --text: #F1F5F9;
+    --quiet: #A5B4C9;
+    --faint: #6E8099;
+    --key: #3B82F6;
+    --key-soft: rgba(59, 130, 246, 0.18);
+    --on-key: #FFFFFF;
+    --green: #34D399;
+    --green-bg: rgba(52, 211, 153, 0.15);
+    --amber: #FBBF24;
+    --amber-bg: rgba(251, 191, 36, 0.15);
+    --red: #FB7185;
+    --red-bg: rgba(251, 113, 133, 0.15);
+    --blue: #38BDF8;
+    --blue-bg: rgba(56, 189, 248, 0.15);
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+body { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+a { color: var(--key); }
+button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+button:active { transform: scale(0.97); }
+button:disabled { opacity: 0.42; cursor: default; }
+.btn-key { background: var(--key); color: var(--on-key); }
+.btn-sm { min-height: 36px; padding: 0 12px; font-size: 13px; border-radius: 999px; }
+.glyph {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.hidden { display: none !important; }
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@media (max-width: 560px) {
+  .wrap { padding: 14px 12px 0; gap: 12px; }
+}
+
+/* Header */
+.site-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 2px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 58%, #0EA5E9 100%);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.brand-mark svg { width: 22px; height: 22px; }
+.brand h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.brand-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--quiet);
+}
+.head-pill {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--key);
+  background: var(--key-soft);
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .brand-sub { font-size: 11.5px; }
+  .head-pill { display: none; }
+}
+
+/* Search */
+.search-bar {
+  display: flex;
+  gap: 8px;
+  background: var(--card);
+  padding: 8px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.search-bar input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  border: 0;
+  background: var(--fill);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+.search-bar input:focus { box-shadow: 0 0 0 2px var(--key); }
+.search-bar input::placeholder { color: var(--faint); }
+.search-help {
+  margin: -8px 4px 0;
+  font-size: 12.5px;
+  color: var(--quiet);
+  line-height: 1.5;
+}
+
+/* Recent favorites */
+.chip-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  min-width: 0;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.chip-row::-webkit-scrollbar { display: none; }
+.chip-row:empty { display: none; }
+.chip {
+  flex-shrink: 0;
+  min-height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--quiet);
+  font-size: 13px;
+  font-weight: 600;
+}
+.chip.active { background: var(--key); color: var(--on-key); }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 58%, #0EA5E9 100%);
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@media (max-width: 560px) {
+  .hero { padding: 18px; border-radius: 18px; }
+}
+#heroEmpty, #heroData {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hero-kicker {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.78);
+}
+.hero-title {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 560px) {
+  .hero-title { font-size: 21px; }
+}
+.hero-lead {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+}
+.hero-lead b { color: #FFFFFF; }
+.hero-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 560px) {
+  .hero-feature-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.hero-feat {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.hero-feat b { font-size: 13.5px; }
+.hero-feat span { font-size: 12px; line-height: 1.45; color: rgba(255, 255, 255, 0.76); }
+.hero-error {
+  margin: 0;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  padding: 10px 13px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #FFFFFF;
+}
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hero-blog-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.hero-meta {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+}
+.hero-grade {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.hero-score-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hero-score {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.hero-score small {
+  font-size: 18px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  margin-left: 2px;
+}
+.hero-sub {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.78);
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 520px) {
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.hero-stat {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.hero-stat-label { font-size: 12px; color: rgba(255, 255, 255, 0.72); }
+.hero-stat-val { margin-top: 4px; font-size: 17px; font-weight: 700; }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hero-btn {
+  background: #FFFFFF;
+  color: #1E3A8A;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.hero-btn-ghost {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+
+/* Ad slots — AD_CONFIG 가 비어 있으면 display:none 상태 그대로 */
+.ad-slot { display: none; }
+.ad-slot.ad-on {
+  display: block;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 10px 12px 12px;
+  text-align: center;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.ad-slot .ad-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--faint);
+  margin-bottom: 4px;
+}
+.ad-slot ins { margin: 0 auto; }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  min-width: 0;
+  padding: 4px;
+  background: var(--card);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 1 0 auto;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--quiet);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.tab.active { background: var(--key); color: var(--on-key); }
+
+/* Cards */
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow);
+}
+@media (max-width: 560px) {
+  .card { padding: 15px; border-radius: 16px; }
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.card-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.card-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.55;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 680px) {
+  .grid-2 { grid-template-columns: minmax(0, 1fr); }
+}
+.col-gap { display: flex; flex-direction: column; gap: 10px; }
+.tab-pane { display: flex; flex-direction: column; gap: 14px; }
+
+/* Progress + category bars */
+.progress-wrap {
+  background: var(--fill);
+  border-radius: 999px;
+  height: 8px;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  background: var(--key);
+  border-radius: 999px;
+  width: 0%;
+  transition: width 180ms ease-out;
+}
+.cat-row { display: flex; flex-direction: column; gap: 5px; }
+.cat-top { display: flex; justify-content: space-between; font-size: 13.5px; }
+.cat-top span:last-child { color: var(--quiet); }
+
+/* Post list */
+.post-list { display: flex; flex-direction: column; gap: 8px; }
+.post-row {
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.post-row:hover, .post-row:focus-visible { background: var(--key-soft); outline: none; }
+.post-row:active { transform: scale(0.99); }
+.post-row-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.post-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.4;
+  min-width: 0;
+}
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 10px;
+  font-size: 12.5px;
+  color: var(--quiet);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.b-on { background: var(--green-bg); color: var(--green); }
+.b-wait { background: var(--blue-bg); color: var(--blue); }
+.b-off { background: var(--red-bg); color: var(--red); }
+.b-idle { background: var(--card); color: var(--quiet); }
+
+/* Summary tiles */
+.summary-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.summary-strip-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 520px) {
+  .summary-strip-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.stat-tile {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.stat-tile .lbl { font-size: 12px; color: var(--quiet); }
+.stat-tile .val { margin-top: 3px; font-size: 19px; font-weight: 700; }
+
+/* Filters & pager */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 6px;
+}
+.pager button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 11px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  background: var(--fill);
+  color: var(--text);
+}
+.pager button.active { background: var(--key); color: var(--on-key); }
+
+/* Form fields */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 13px; font-weight: 600; color: var(--quiet); }
+.field input, .field textarea, .kw-input-row input {
+  width: 100%;
+  border: 0;
+  background: var(--fill);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 14.5px;
+  outline: none;
+}
+.field input:focus, .field textarea:focus, .kw-input-row input:focus {
+  box-shadow: 0 0 0 2px var(--key);
+}
+.field textarea { min-height: 180px; resize: vertical; line-height: 1.55; }
+.kw-input-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.kw-input-row input { flex: 1; min-width: 180px; height: 44px; padding: 0 14px; }
+
+/* Checklist items */
+.chk-list { display: flex; flex-direction: column; gap: 8px; }
+.chk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  background: var(--fill);
+  padding: 11px 13px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.chk-item b { flex-shrink: 0; }
+.chk-item.warn { background: var(--amber-bg); color: var(--amber); }
+.chk-item.bad { background: var(--red-bg); color: var(--red); }
+.chk-item.ok { background: var(--green-bg); color: var(--green); }
+
+/* Keyword pills */
+.kw-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+.kw-pill {
+  background: var(--fill);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.kw-pill b { font-weight: 700; }
+.kw-pill span { color: var(--quiet); font-size: 12px; }
+
+/* Table */
+.tbl-wrap { overflow-x: auto; min-width: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 10px 8px; vertical-align: top; }
+th { color: var(--quiet); font-weight: 600; font-size: 12.5px; border-bottom: 1px solid var(--line); }
+td { border-bottom: 1px solid var(--line); line-height: 1.5; }
+tr:last-child td { border-bottom: 0; }
+.empty {
+  text-align: center;
+  padding: 28px 14px;
+  color: var(--quiet);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.notice {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: 12.5px;
+  color: var(--quiet);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Guide & column */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 680px) {
+  .guide-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 15px 16px;
+  color: var(--text);
+  text-decoration: none;
+  transition: background 120ms ease-out, transform 120ms ease-out;
+}
+.guide-card:hover, .guide-card:focus-visible { background: var(--key-soft); outline: none; }
+.guide-card:active { transform: scale(0.99); }
+.guide-tag {
+  align-self: flex-start;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--key);
+  background: var(--key-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.guide-card h3 {
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.guide-card p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+.guide-more { margin-top: 2px; font-size: 12.5px; font-weight: 700; color: var(--key); }
+.guide-article { gap: 4px; }
+.guide-back {
+  align-self: flex-start;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  background: var(--fill);
+  color: var(--quiet);
+}
+.guide-head { display: flex; flex-direction: column; gap: 8px; padding: 4px 0 2px; }
+.guide-head h2 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.article-meta { margin: 0; font-size: 12.5px; color: var(--faint); }
+.guide-body { font-size: 14.5px; line-height: 1.78; color: var(--text); }
+.guide-body h3 {
+  margin: 22px 0 8px;
+  font-size: 16px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+.guide-body p { margin: 0 0 11px; }
+.guide-body ul, .guide-body ol { margin: 0 0 12px; padding-left: 20px; }
+.guide-body li { margin-bottom: 5px; }
+.guide-body b { font-weight: 700; }
+.guide-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  background: var(--fill);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+.tip-box {
+  background: var(--key-soft);
+  border-left: 3px solid var(--key);
+  border-radius: 0 12px 12px 0;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  margin: 14px 0 6px;
+}
+
+/* ===== 등급 로드맵 ===== */
+.hero-tier { display: flex; flex-direction: column; gap: 7px; }
+.hero-tier-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.hero-tier-label { font-size: 12px; font-weight: 700; color: rgba(255, 255, 255, 0.78); }
+.hero-tier-label b { color: #FFFFFF; }
+.hero-tier-name { font-size: 13px; font-weight: 800; color: #FFFFFF; }
+.hero-tier-scroll { overflow-x: auto; min-width: 0; scrollbar-width: none; padding-bottom: 2px; }
+.hero-tier-scroll::-webkit-scrollbar { display: none; }
+.hero-tier-track { display: grid; grid-template-columns: repeat(10, minmax(60px, 1fr)); gap: 4px; min-width: 640px; }
+.hero-tier-seg {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 5px 2px; border-radius: 9px;
+  background: rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 11px; font-weight: 600; line-height: 1.25; text-align: center; white-space: nowrap;
+}
+.hero-tier-seg .n { font-size: 9.5px; opacity: 0.78; }
+.hero-tier-seg.reached { background: rgba(255, 255, 255, 0.24); color: #FFFFFF; }
+.hero-tier-seg.current { background: #FFFFFF; color: #1E3A8A; font-weight: 800; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45); }
+.hero-tier-note { margin: 0; font-size: 11px; color: rgba(255, 255, 255, 0.66); }
+
+.ladder-scroll { overflow-x: auto; min-width: 0; scrollbar-width: none; }
+.ladder-scroll::-webkit-scrollbar { display: none; }
+.ladder-track { display: grid; grid-template-columns: repeat(10, minmax(56px, 1fr)); gap: 5px; min-width: 600px; }
+.ladder-seg { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.ladder-bar { width: 100%; height: 8px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+.ladder-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #1E3A8A 0%, #2563EB 60%, #0EA5E9 100%); }
+.ladder-seg.reached .ladder-bar i, .ladder-seg.current .ladder-bar i { width: 100%; }
+.ladder-seg.current .ladder-bar { box-shadow: 0 0 0 2px var(--key); }
+.ladder-name { font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.25; text-align: center; white-space: nowrap; }
+.ladder-seg.reached .ladder-name { color: var(--text); }
+.ladder-seg.current .ladder-name { color: var(--key); font-weight: 800; }
+.ladder-pos-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ladder-pos { font-size: 14px; font-weight: 700; }
+.ladder-pos b { color: var(--key); }
+.ladder-sub { font-size: 12.5px; color: var(--quiet); }
+.mini-ladder-top { display: flex; flex-direction: column; gap: 4px; }
+.mini-ladder-next { font-size: 12.5px; color: var(--quiet); line-height: 1.55; }
+.mini-ladder-next b { color: var(--text); }
+
+.tier-roadmap { display: flex; flex-direction: column; gap: 7px; }
+.tier-item { display: flex; align-items: flex-start; gap: 10px; background: var(--fill); border-radius: 12px; padding: 10px 12px; }
+.tier-item.current { background: var(--key-soft); box-shadow: inset 0 0 0 1.5px var(--key); }
+.tier-num {
+  width: 26px; height: 26px; border-radius: 50%; background: var(--card); color: var(--quiet);
+  font-size: 12px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0;
+}
+.tier-item.reached .tier-num, .tier-item.current .tier-num { background: var(--key); color: var(--on-key); }
+.tier-main { min-width: 0; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.tier-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tier-name { font-size: 14px; font-weight: 700; }
+.tier-pct { font-size: 12px; color: var(--quiet); }
+.tier-now { background: var(--key); color: var(--on-key); }
+.tier-crit { display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 12px; color: var(--quiet); }
+.tier-crit span { background: var(--card); border-radius: 999px; padding: 3px 9px; line-height: 1.4; }
+.tier-summary { margin: 0; font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
+
+.next-tier { background: var(--fill); border-radius: 14px; padding: 13px 14px; display: flex; flex-direction: column; gap: 9px; }
+.next-tier-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+.next-tier-head b { font-size: 15px; }
+.next-tier-list { display: flex; flex-direction: column; gap: 6px; }
+.next-crit { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--card); border-radius: 10px; padding: 8px 11px; font-size: 12.5px; }
+.next-crit .nc-left { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.next-crit .nc-label { font-weight: 700; font-size: 13px; }
+.next-crit .nc-now { color: var(--quiet); }
+.next-crit .nc-state { flex-shrink: 0; font-weight: 700; font-size: 11.5px; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.nc-ok { background: var(--green-bg); color: var(--green); }
+.nc-need { background: var(--amber-bg); color: var(--amber); }
+.nc-check { background: var(--blue-bg); color: var(--blue); }
+
+.top-tier-box { background: linear-gradient(135deg, rgba(30, 58, 138, 0.08), rgba(14, 165, 233, 0.12)); border-radius: 14px; padding: 13px 14px; display: flex; flex-direction: column; gap: 8px; }
+.top-tier-box .tt-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.top-tier-box .tt-head b { font-size: 15px; }
+.top-tier-box ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.65; color: var(--text); }
+
+/* ===== 소통 효과 ===== */
+.engage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 680px) { .engage-grid { grid-template-columns: minmax(0, 1fr); } }
+.engage-item { background: var(--fill); border-radius: 14px; padding: 13px 14px; display: flex; flex-direction: column; gap: 5px; border-left: 3px solid var(--blue); }
+.engage-item b { font-size: 13.5px; line-height: 1.45; }
+.engage-item p { margin: 0; font-size: 12.5px; color: var(--quiet); line-height: 1.6; }
+.engage-tag { align-self: flex-start; font-size: 11.5px; font-weight: 700; color: var(--blue); background: var(--blue-bg); padding: 3px 9px; border-radius: 999px; }
+.engage-item.green { border-left-color: var(--green); }
+.engage-item.green .engage-tag { color: var(--green); background: var(--green-bg); }
+.engage-item.key { border-left-color: var(--key); }
+.engage-item.key .engage-tag { color: var(--key); background: var(--key-soft); }
+.engage-item.caution { border-left-color: var(--amber); }
+.engage-item.caution .engage-tag { color: var(--amber); background: var(--amber-bg); }
+
+/* ===== 일일 성장 미션 ===== */
+.mission-status { display: flex; flex-direction: column; gap: 6px; }
+.mission-status-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.mission-count { font-size: 15px; font-weight: 800; }
+.mission-streak { font-size: 12.5px; font-weight: 700; color: var(--key); }
+.mission-date { font-size: 12.5px; color: var(--quiet); }
+.mission-done { background: var(--green-bg); color: var(--green); border-radius: 12px; padding: 11px 13px; font-size: 13.5px; font-weight: 700; line-height: 1.5; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mission-list { display: flex; flex-direction: column; gap: 8px; }
+.mission-item { position: relative; display: flex; align-items: flex-start; gap: 11px; background: var(--fill); border-radius: 14px; padding: 12px 13px; cursor: pointer; transition: background 120ms ease-out; }
+.mission-item:hover { background: var(--key-soft); }
+.mission-item:focus-within { box-shadow: 0 0 0 2px var(--key); }
+.mission-item input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.mission-box { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--faint); color: transparent; display: grid; place-items: center; font-size: 13px; font-weight: 800; flex-shrink: 0; margin-top: 1px; transition: background 120ms ease-out, border-color 120ms ease-out; }
+.mission-item.done { background: var(--green-bg); }
+.mission-item.done .mission-box { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+.mission-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.mission-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.mission-title { font-size: 14px; font-weight: 700; }
+.mission-item.done .mission-title { color: var(--quiet); text-decoration: line-through; }
+.mission-target { font-size: 11.5px; font-weight: 700; color: var(--key); background: var(--key-soft); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.mission-item.done .mission-target { color: var(--green); background: var(--green-bg); }
+.mission-detail { font-size: 12.5px; color: var(--text); line-height: 1.5; }
+.mission-why { font-size: 12px; color: var(--quiet); line-height: 1.5; }
+
+/* Footer */
+.site-foot {
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+  padding: 18px 2px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.6;
+}
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+}
+.foot-links a {
+  color: var(--quiet);
+  text-decoration: none;
+  font-weight: 600;
+}
+.foot-links a:hover, .foot-links a:focus-visible { color: var(--key); text-decoration: underline; }
+.foot-links .sep { color: var(--faint); }
+.foot-note { margin: 0; font-size: 12px; color: var(--faint); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <a class="brand" href="index.html" aria-label="블로그 레이더 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      </span>
+      <span>
+        <h1>블로그 레이더</h1>
+        <p class="brand-sub">포스팅 노출 점검 · 글 정밀진단 · 발행 전 검사</p>
+      </span>
+    </a>
+    <span class="head-pill">무료 진단 도구</span>
+  </header>
+
+  <form class="search-bar" id="searchForm" role="search">
+    <label class="sr-only" for="blogInput">네이버 블로그 아이디 또는 주소</label>
+    <input id="blogInput" type="text" placeholder="블로그 아이디 또는 주소 입력 (예: my-blog-id)" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200">
+    <button type="submit" class="btn-key" id="loadBtn">
+      <svg class="glyph" style="width:18px;height:18px" aria-hidden="true"><use href="#glyph-search"></use></svg>
+      <span id="loadBtnLabel">조회</span>
+    </button>
+  </form>
+  <p class="search-help">블로그 주소를 통째로 붙여넣어도 아이디만 자동으로 찾아냅니다. 로그인이나 비밀번호는 필요 없어요.</p>
+
+  <div class="chip-row" id="recentChips" aria-label="즐겨찾기한 블로그"></div>
+
+  <section class="hero" id="heroCard" aria-live="polite">
+    <div id="heroEmpty">
+      <p class="hero-kicker">네이버 블로그 무료 노출 진단</p>
+      <h2 class="hero-title">내 블로그 글, 지금 검색에<br>제대로 노출되고 있을까요?</h2>
+      <p class="hero-lead">블로그 아이디만 입력하면 최신 글부터 20개씩 <b>노출중 · 색인대기 · 미노출</b>을 점검하고, 본문 분량 · 이미지 · 키워드 빈도 · 마크다운 기호까지 짚어 드려요.</p>
+      <div class="hero-feature-grid">
+        <div class="hero-feat"><b>20개씩 전체 점검</b><span>페이지를 넘겨 모든 포스팅을 빠짐없이 확인</span></div>
+        <div class="hero-feat"><b>노출중 · 색인대기 · 미노출</b><span>검색 결과 기준으로 세 가지만 깔끔하게</span></div>
+        <div class="hero-feat"><b>글 정밀진단</b><span>분량 · 이미지 · 인용구 · 키워드 · D.I.A.+ · SEO 점수</span></div>
+        <div class="hero-feat"><b>발행 전 검사</b><span>원고를 붙여넣고 미노출 위험을 미리 점검</span></div>
+      </div>
+    </div>
+
+    <div id="heroData" class="hidden">
+      <div class="hero-top">
+        <div style="min-width:0">
+          <p class="hero-blog-name" id="heroName"></p>
+          <p class="hero-meta" id="heroMeta"></p>
+        </div>
+        <span class="hero-grade" id="heroGrade">-</span>
+      </div>
+      <div class="hero-score-row">
+        <div class="hero-score" id="heroScore">-<small>/100</small></div>
+        <div class="hero-sub" id="heroPercentile">자체 추정 지수 (참고용)</div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-label">C-Rank 주제·주기</div>
+          <div class="hero-stat-val" id="statCrank">-</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">최근 30일 발행</div>
+          <div class="hero-stat-val" id="stat30d">-</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">카테고리 집중도</div>
+          <div class="hero-stat-val" id="statFocus">-</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">전체 포스팅</div>
+          <div class="hero-stat-val" id="statTotal">-</div>
+        </div>
+      </div>
+      <div class="hero-tier" id="heroTier">
+        <div class="hero-tier-top">
+          <span class="hero-tier-label">등급 로드맵 <b id="heroTierPos">-</b></span>
+          <span class="hero-tier-name" id="heroTierName">-</span>
+        </div>
+        <div class="hero-tier-scroll">
+          <div class="hero-tier-track" id="heroTierTrack" aria-label="입문부터 최적 3+까지 10단계 등급 로드맵"></div>
+        </div>
+        <p class="hero-tier-note">참고용 추정 지표 · 네이버 공식 등급 아님</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="hero-btn" id="checkPageBtn">현재 페이지 20개 검사</button>
+        <button type="button" class="hero-btn hero-btn-ghost" id="saveFavBtn">즐겨찾기 저장</button>
+      </div>
+    </div>
+
+    <p class="hero-error hidden" id="heroError" role="alert"></p>
+  </section>
+
+  <div class="ad-slot" data-ad-pos="top"><span class="ad-label">광고</span></div>
+
+  <nav class="tabs" role="tablist" aria-label="기능 탭">
+    <button type="button" class="tab active" data-tab="index" role="tab" aria-selected="true">포스팅 점검</button>
+    <button type="button" class="tab" data-tab="post" role="tab" aria-selected="false">글 정밀진단</button>
+    <button type="button" class="tab" data-tab="draft" role="tab" aria-selected="false">발행 전 검사</button>
+    <button type="button" class="tab" data-tab="growth" role="tab" aria-selected="false">성장 · 미션</button>
+    <button type="button" class="tab" data-tab="guide" role="tab" aria-selected="false">가이드 · 칼럼</button>
+  </nav>
+
+  <!-- TAB 1: 포스팅 점검 -->
+  <section id="tab-index" class="tab-pane" role="tabpanel" aria-label="포스팅 점검">
+    <div class="card hidden" id="indexTierCard">
+      <div class="card-head">
+        <h2 class="card-title">내 등급 위치</h2>
+        <button type="button" class="btn-sm btn-key" id="goGrowthBtn">성장 · 미션에서 전체 로드맵 보기 →</button>
+      </div>
+      <div id="indexTierBody" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+
+    <div class="card hidden" id="progressCard">
+      <div class="card-head">
+        <span style="font-size:14px;font-weight:650" id="progressText">노출 상태 확인 중...</span>
+        <span style="font-size:13px;color:var(--quiet)" id="progressPct">0%</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">전체 포스팅 노출 점검 (20개씩)</h2>
+        <span class="card-note" id="pageStatusLabel">조회 전</span>
+      </div>
+      <div class="summary-strip">
+        <div class="stat-tile"><div class="lbl">노출중</div><div class="val" id="cntOn" style="color:var(--green)">0</div></div>
+        <div class="stat-tile"><div class="lbl">색인대기</div><div class="val" id="cntWait" style="color:var(--blue)">0</div></div>
+        <div class="stat-tile"><div class="lbl">미노출</div><div class="val" id="cntOff" style="color:var(--red)">0</div></div>
+      </div>
+      <div class="filter-row" id="filterRow">
+        <button type="button" class="btn-sm chip active" data-filter="all">전체</button>
+        <button type="button" class="btn-sm chip" data-filter="노출중">노출중</button>
+        <button type="button" class="btn-sm chip" data-filter="색인대기">색인대기</button>
+        <button type="button" class="btn-sm chip" data-filter="미노출">미노출</button>
+        <button type="button" class="btn-sm chip" data-filter="special">제목 기호 있음</button>
+      </div>
+      <div class="post-list" id="postList">
+        <div class="empty">블로그 아이디를 입력해 조회하면 최신 글 20개가 이곳에 표시됩니다.<br>‘현재 페이지 20개 검사’를 누르면 노출 상태를 바로 확인할 수 있어요.</div>
+      </div>
+      <div class="pager" id="pager"></div>
+      <p class="notice">노출 상태는 검색 결과를 직접 확인해 정리한 참고용 추정 결과이며, 검색 시점과 환경에 따라 달라질 수 있습니다. 네이버 공식 지표가 아닙니다.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2 class="card-title">카테고리 집중도 (C-Rank)</h2>
+        <div id="catList" class="col-gap"><p class="card-note">블로그를 조회하면 카테고리별 글 비중이 표시됩니다.</p></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">제목 핵심 키워드 빈도 (최근 30개)</h2>
+        <div class="kw-wrap" id="blogTopKeywords"><span class="card-note">블로그를 조회하면 제목에 반복되는 키워드가 표시됩니다.</span></div>
+        <p class="card-note" id="titleSpecialSummary"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 글 정밀진단 -->
+  <section id="tab-post" class="tab-pane hidden" role="tabpanel" aria-label="글 정밀진단">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">개별 포스팅 정밀 진단</h2>
+        <span class="card-note" id="postNumberNote"></span>
+      </div>
+      <p class="card-note">‘포스팅 점검’ 탭에서 글을 누르면 본문 분량 · 이미지 수 · 마크다운 기호 · 키워드 빈도와 D.I.A.+ / SEO 점수를 확인할 수 있어요.</p>
+      <div class="kw-input-row">
+        <input id="kwInput" type="text" placeholder="분석할 핵심 키워드 (비워 두면 제목에서 자동 추출)" maxlength="60">
+        <button type="button" class="btn-key" id="reanalyzeBtn">키워드 재진단</button>
+      </div>
+      <div id="postAnalysisBody">
+        <div class="empty">‘포스팅 점검’ 탭에서 글을 하나 눌러 주세요. 본문 분량, 이미지 수, 마크다운 기호 노출, 키워드 빈도, D.I.A.+ / SEO 점수와 수정 포인트를 바로 보여 드려요.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 발행 전 검사 -->
+  <section id="tab-draft" class="tab-pane hidden" role="tabpanel" aria-label="발행 전 검사">
+    <div class="card">
+      <h2 class="card-title">발행 전 원고 사전 검사기</h2>
+      <p class="card-note">글을 올리기 전에 제목 특수기호 · 마크다운 잔여 · 상업성 주의어 · 키워드 빈도 · 분량을 미리 점검해 미노출 위험을 줄여 보세요. 입력한 원고는 서버로 전송되지 않고 브라우저 안에서만 검사합니다.</p>
+      <div class="field">
+        <label for="draftTitle">포스팅 제목 (한글·숫자·띄어쓰기만 45자 이내 권장)</label>
+        <input id="draftTitle" type="text" placeholder="예: 2027년 1월 국민연금 보험료율 인상 월급 7500원 더 빠진다" maxlength="200">
+      </div>
+      <div class="field">
+        <label for="draftKw">타깃 핵심 키워드 (쉼표로 여러 개 입력)</label>
+        <input id="draftKw" type="text" placeholder="예: 국민연금 보험료율, 2027 국민연금" maxlength="200">
+      </div>
+      <div class="field">
+        <label for="draftBody">본문 초안</label>
+        <textarea id="draftBody" placeholder="작성한 원고를 붙여 넣어 주세요."></textarea>
+      </div>
+      <div class="field">
+        <label for="draftImgs">삽입 예정 이미지 수</label>
+        <input id="draftImgs" type="number" min="0" max="50" value="5" style="max-width:140px">
+      </div>
+      <div id="draftResult"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 성장 · 미션 -->
+  <section id="tab-growth" class="tab-pane hidden" role="tabpanel" aria-label="성장 · 미션">
+    <div class="card" id="growthTierCard">
+      <div class="card-head">
+        <h2 class="card-title">블로그 등급 로드맵 · 현재 내 위치</h2>
+        <span class="card-note">입문 → 최적 3+ · 10단계 참고용 추정</span>
+      </div>
+      <p class="card-note">아래 등급은 네이버가 공개한 공식 등급이 아니라, 공개 글 목록·카테고리 집중도·노출 점검 결과를 바탕으로 블로그 레이더가 만든 <b>참고용 추정 지표</b>입니다. 비슷한 이름의 등급을 쓰더라도 공식 수치와는 다를 수 있어요.</p>
+      <div class="ladder-pos-row">
+        <span class="ladder-pos" id="growthTierPos">블로그를 조회하면 현재 위치가 표시됩니다.</span>
+        <span class="ladder-sub" id="growthTierSub">입문 → 최적 3+</span>
+      </div>
+      <div class="ladder-scroll">
+        <div class="ladder-track" id="growthLadderTrack" aria-hidden="true"></div>
+      </div>
+      <div id="growthNextTier"></div>
+      <div class="tier-roadmap" id="growthTierList"></div>
+      <div class="top-tier-box" id="growthTopTier"></div>
+    </div>
+
+    <div class="card" id="missionCard">
+      <div class="card-head">
+        <h2 class="card-title">오늘의 성장 미션</h2>
+        <span class="mission-date" id="missionDate"></span>
+      </div>
+      <p class="card-note">매일 자정(한국 시간)에 새로 시작됩니다. 체크한 내용은 이 브라우저에만 저장되고, 7개를 모두 채우면 연속 달성 일수가 쌓여요.</p>
+      <div class="mission-status">
+        <div class="mission-status-top">
+          <span class="mission-count" id="missionCount">완료 0 / 7</span>
+          <span class="mission-streak" id="missionStreak">연속 달성 0일</span>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="missionBar"></div></div>
+      </div>
+      <div class="mission-done hidden" id="missionDone">
+        <span class="badge b-on">7 / 7 달성</span>
+        <span id="missionDoneText"></span>
+      </div>
+      <div class="mission-list" id="missionList"></div>
+      <p class="notice">미션 기준은 공개된 블로그 운영 경험을 바탕으로 한 자체 참고 기준입니다. 같은 분야 이웃과 진심으로 오가는 소통을 중심에 두고, 기계적인 도배는 피하세요.</p>
+    </div>
+
+    <div class="card" id="growthEngageCard">
+      <div class="card-head">
+        <h2 class="card-title">소통(좋아요 · 댓글 · 답글 · 이웃)이 블로그 성장에 주는 효과</h2>
+      </div>
+      <p class="card-note">노출은 한 번의 요령보다 꾸준한 활동 신호에서 나옵니다. 실제로 도움이 되는 이유와 주의할 점을 정리했어요.</p>
+      <div class="engage-grid">
+        <div class="engage-item green">
+          <span class="engage-tag">체류시간 · 재방문 신호</span>
+          <b>댓글 대화와 답글 알림은 같은 독자를 다시 불러옵니다</b>
+          <p>댓글에 답글을 달면 알림을 받은 독자가 다시 들어와 글을 더 읽습니다. 평균 체류시간과 재방문 신호가 함께 좋아져요.</p>
+        </div>
+        <div class="engage-item key">
+          <span class="engage-tag">신뢰도 · 주제 네트워크 (C-Rank 관점)</span>
+          <b>같은 관심사 블로거와 오가는 댓글·공감이 주제 전문성과 활성 계정 신호를 보강합니다</b>
+          <p>한 주제를 꾸준히 다루는 블로거들과 댓글·공감을 주고받으면, 이 블로그가 그 주제에서 살아 움직이는 계정이라는 신호가 쌓입니다.</p>
+        </div>
+        <div class="engage-item">
+          <span class="engage-tag">노출 · 확산 가속</span>
+          <b>발행 직후 자연스럽게 붙는 초기 반응이 새 글에 힘을 더합니다</b>
+          <p>글을 올린 직후 공감과 댓글이 자연스럽게 붙으면 신규 글의 초기 반응 지표에 긍정적으로 작용합니다. 억지로 몰아서가 아니라 평소 이웃과의 관계에서 나와야 해요.</p>
+        </div>
+        <div class="engage-item caution">
+          <span class="engage-tag">주의할 점</span>
+          <b>기계적인 복붙 댓글, 무분별한 도배·매크로는 오히려 역효과</b>
+          <p>“좋은 글 잘 보고 갑니다”처럼 같은 문구를 복사해 다는 댓글이나 도배·매크로 활동은 품질 하락과 활동 제한 위험을 키울 수 있습니다. 정독한 뒤 진심이 담긴 한두 줄만 남기세요.</p>
+        </div>
+      </div>
+      <p class="notice">위 내용은 공개적으로 알려진 검색·블로그 운영 원리를 바탕으로 한 참고 설명이며, 네이버가 공식 점수나 가중치를 공개한 것은 아닙니다.</p>
+    </div>
+  </section>
+
+  <!-- TAB 5: 가이드 · 칼럼 -->
+  <section id="tab-guide" class="tab-pane hidden" role="tabpanel" aria-label="가이드 · 칼럼">
+    <div class="card" id="guideListView">
+      <div class="card-head">
+        <h2 class="card-title">블로그 노출 · SEO 가이드 칼럼</h2>
+        <span class="card-note">전체 11편</span>
+      </div>
+      <p class="card-note">노출 누락 원인부터 제목 규칙, 마크다운 기호, 키워드 빈도, 이미지 구성, 발행 전 체크리스트, 등급 로드맵과 소통·일일 미션 루틴까지 — 블로그 레이더의 자체 점검 기준을 편집 칼럼으로 정리했습니다.</p>
+      <div class="guide-grid">
+        <a class="guide-card" href="#guide-1">
+          <span class="guide-tag">노출 점검</span>
+          <h3>블로그 글이 노출되지 않는 7가지 원인과 해결 순서</h3>
+          <p>검색에서 내 글이 보이지 않을 때 가장 먼저 확인해야 할 순서를 정리했습니다.</p>
+          <span class="guide-more">칼럼 읽기 →</span>
+        </a>
+        <a class="guide-card" href="#guide-2">
+          <span class="guide-tag">제목 규칙</span>
+          <h3>제목 특수기호가 노출을 막는 이유와 안전한 제목 규칙</h3>
+          <p>괄호, 가운뎃점, 느낌표를 지우면 왜 노출이 안정되는지 알아봅니다.</p>
+          <span class="guide-more">칼럼 읽기 →</span>
+        </a>
+        <a class="guide-card" href="#guide-3">
+          <span class="guide-tag">본문 위생</span>
+          <h3>본문에 남은 마크다운 기호가 색인을 방해하는 이유</h3>
+          <p>표 구분선, 별표, 샵 기호가 그대로 노출될 때 생기는 문제와 바꾸는 방법입니다.</p>
+          <span class="guide-more">칼럼 읽기 →</span>
+        </a>
+        <a class="guide-card" href="#guide-4">
+          <span class="guide-tag">키워드</span>
+          <h3>핵심 키워드와 롱테일 키워드, 몇 번 넣어야 할까</h3>
+          <p>제목과 본문에 키워드를 몇 번, 어디에 배치하면 좋은지 기준을 정리했습니다.</p>
+          <span class="guide-more">칼럼 읽기 →</span>
+        </a>
+        <a class="guide-card" href="#guide-5">
+          <span class="guide-tag">이미지</span>
+          <h3>이미지 5장 구성을 위한 실전 가이드</h3>
+          <p>썸네일부터 요약 인포그래픽까지, 다섯 장의 역할을 나눠 보는 방법입니다.</p>
+          <span class="guide-more">칼럼 읽기 →</span>
+        </a>
+        <a class="guide-card" href="#guide-6">
+          <span class="guide-tag">주제 집중도</span>
+          <h3>C-Rank 관점의 주제 집중도와 발행 주기 관리</h3>
+          <p>한 우물을 파는 블로그가 되려면 카테고리와 발행 리듬을 어떻게 잡을까요.</p>
+          <span class="guide-more">칼럼 읽기 →</span>
+        </a>
+        <a class="guide-card" href="#guide-7">
+          <span class="guide-tag">문체 · 체류시간</span>
+          <h3>D.I.A.+ 관점의 문체와 체류시간 설계</h3>
+          <p>보고서 같은 문장을 사람이 읽는 문장으로 바꾸고 끝까지 읽히게 만드는 구조입니다.</p>
+          <span class="guide-more">칼럼 읽기 →</span>
+        </a>
+        <a class="guide-card" href="#guide-8">
+          <span class="guide-tag">체크리스트</span>
+          <h3>발행 전 10분 사전 점검 체크리스트</h3>
+          <p>발행 버튼을 누르기 전에 일곱 가지만 확인하면 흔한 실수를 막을 수 있습니다.</p>
+          <span class="guide-more">칼럼 읽기 →</span>
+        </a>
+        <a class="guide-card" href="#guide-9">
+          <span class="guide-tag">설정 점검</span>
+          <h3>검색 허용 설정과 비공개 · 차단 글 정리법</h3>
+          <p>내용은 멀쩡한데 설정 때문에 안 보이는 글을 찾아 되살리는 방법입니다.</p>
+          <span class="guide-more">칼럼 읽기 →</span>
+        </a>
+        <a class="guide-card" href="#guide-10">
+          <span class="guide-tag">재점검 루틴</span>
+          <h3>색인 대기 기간과 발행 후 재점검 루틴</h3>
+          <p>발행 후 24시간과 72시간, 언제 어떤 순서로 다시 확인하면 좋을까요.</p>
+          <span class="guide-more">칼럼 읽기 →</span>
+        </a>
+        <a class="guide-card" href="#guide-11">
+          <span class="guide-tag">성장 루틴</span>
+          <h3>등급 로드맵 읽는 법과 소통·일일 미션 실천법</h3>
+          <p>입문에서 최적 3+까지 내 위치를 읽고, 매일 7가지 미션으로 성장을 쌓는 방법입니다.</p>
+          <span class="guide-more">칼럼 읽기 →</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 칼럼 1 -->
+    <article class="card guide-article hidden" id="guide-1">
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+      <header class="guide-head">
+        <span class="guide-tag">노출 점검</span>
+        <h2>블로그 글이 노출되지 않는 7가지 원인과 해결 순서</h2>
+        <p class="article-meta">읽는 시간 약 4분 · 블로그 레이더 편집팀</p>
+      </header>
+      <div class="guide-body">
+        <p>정성껏 쓴 글인데 검색창에 제목을 넣어도 내 글이 보이지 않으면 답답하고, 어디서부터 손봐야 할지 막막합니다. 그런데 막상 원인을 하나씩 따져 보면 대부분은 같은 일곱 가지 자리에서 반복됩니다. 무작정 글을 다시 쓰기 전에 아래 순서대로 점검해 보세요.</p>
+
+        <h3>먼저 상태부터 세 가지로 나눠 보세요</h3>
+        <p>블로그 레이더는 글의 노출 상태를 <b>노출중 · 색인대기 · 미노출</b> 세 가지로만 표시합니다. 검색 결과에서 확인되면 노출중, 발행한 지 얼마 되지 않아 검색 반영을 기다리는 중이면 색인대기, 검색 결과에서 찾을 수 없으면 미노출입니다. 발행 직후(대개 24시간 이내)의 글은 아직 검색이 따라오지 않았을 수 있으니 바로 미노출로 단정하지 말고 하루 정도 지켜보는 것이 좋습니다.</p>
+
+        <h3>원인 1 — 글 설정의 검색 허용이 꺼져 있는 경우</h3>
+        <p>가장 흔하면서도 가장 먼저 확인해야 할 부분입니다. 글쓰기 화면의 공개 설정에서 ‘검색 허용’이 꺼져 있으면 그 글은 공개 상태여도 검색 결과에 나오지 않습니다. 블로그 레이더에서 해당 글이 검색비허용 표시와 함께 미노출로 나온다면, 고쳐야 할 곳은 글이 아니라 설정입니다.</p>
+
+        <h3>원인 2 — 제목에 특수기호와 이모지가 섞인 경우</h3>
+        <p>괄호, 가운뎃점(·), 느낌표, 물음표, 이모지 같은 기호는 제목을 검색어와 정확히 맞추기 어렵게 만듭니다. 제목은 한글·숫자·띄어쓰기만으로 12~45자 안에 정리하는 것이 안전합니다.</p>
+
+        <h3>원인 3 — 본문에 마크다운 기호가 그대로 남은 경우</h3>
+        <p>‘##’, ‘**’, ‘|---|’ 같은 기호가 본문에 텍스트로 들어가면 검색 결과 요약문에도 그대로 노출되어 문서 품질을 떨어뜨립니다. 표가 필요하면 텍스트 표 대신 인포그래픽 이미지로 만드는 편이 좋습니다.</p>
+
+        <h3>원인 4 — 핵심 키워드가 부족하거나 너무 많이 반복된 경우</h3>
+        <p>핵심 키워드가 본문에 한두 번 등장하거나, 반대로 열 번 넘게 반복되면 검색엔진이 글의 주제를 정확히 파악하기 어렵습니다. 제목 앞쪽에 한 번, 본문에 3~7회 자연스럽게 분산하는 것이 기준입니다.</p>
+
+        <h3>원인 5 — 분량과 구성이 빈약한 경우</h3>
+        <p>공백을 제외한 글자 수가 1,000자 안팎으로 짧고 소제목이 없는 글은 검색 결과에서 밀리기 쉽습니다. 공백 제외 2,000자 이상, 소제목 3~6개를 기준으로 삼아 보세요.</p>
+
+        <h3>원인 6 — 이미지가 너무 적거나 품질이 낮은 경우</h3>
+        <p>같은 사진을 여러 글에 돌려 쓰거나 남의 이미지를 그대로 쓰면 차별성이 떨어집니다. 썸네일 1장을 포함해 5장 이상, 글의 내용을 요약한 직접 제작 이미지를 섞는 것이 좋습니다.</p>
+
+        <h3>원인 7 — 유사 문서 또는 지나친 상업성 문구</h3>
+        <p>다른 곳에서 복사해 붙여넣은 문장이 많거나 ‘무료’, ‘최저가’, ‘100% 보장’ 같은 상업성 표현이 반복되면 검색에서 불리해질 수 있습니다. 같은 정보라도 정보형 문장으로 순화해 다시 적어 보세요.</p>
+
+        <h3>해결은 이 순서대로</h3>
+        <ol>
+          <li>글 설정에서 검색 허용 확인하기</li>
+          <li>제목의 특수기호를 지우고 45자 안으로 줄이기</li>
+          <li>마크다운 기호를 찾아 순수 텍스트나 이미지로 바꾸기</li>
+          <li>본문 분량과 소제목 보강하기</li>
+          <li>이미지 5장(썸네일 포함)으로 채우기</li>
+          <li>키워드 빈도를 3~7회로 맞추기</li>
+          <li>발행 후 24시간을 기다려 다시 점검하기</li>
+        </ol>
+
+        <div class="tip-box"><b>핵심 요약:</b> 노출 누락은 대개 설정(검색 허용) → 제목 → 마크다운 → 분량 → 이미지 → 키워드 순서에서 걸립니다. 블로그 레이더의 ‘글 정밀진단’에서 수정 처방을 확인한 뒤 하나씩 지워 나가면 빠릅니다. 노출 상태와 점수는 검색 결과를 바탕으로 한 참고용 추정치이며 네이버 공식 지표가 아닙니다.</div>
+      </div>
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+    </article>
+
+    <!-- 칼럼 2 -->
+    <article class="card guide-article hidden" id="guide-2">
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+      <header class="guide-head">
+        <span class="guide-tag">제목 규칙</span>
+        <h2>제목 특수기호가 노출을 막는 이유와 안전한 제목 규칙</h2>
+        <p class="article-meta">읽는 시간 약 4분 · 블로그 레이더 편집팀</p>
+      </header>
+      <div class="guide-body">
+        <p>블로그 제목에 괄호나 가운뎃점을 넣는 습관은 흔합니다. 시선을 끌려고 ‘[총정리]’, ‘가성비 TOP 5’, ‘정말 쉬운 방법!’처럼 쓰게 되는데, 정작 검색에서는 이런 기호가 독이 될 때가 많습니다.</p>
+
+        <h3>특수기호가 왜 문제가 될까요</h3>
+        <p>검색엔진은 제목을 하나의 문장으로 읽고 사용자가 입력한 검색어와 비교합니다. 그런데 기호가 문장 중간중간에 들어가면 단어가 끊겨 인식되거나, 제목 전체가 검색어와 다른 문자열로 처리될 수 있습니다. 모바일 검색 결과에서는 제목 뒤쪽이 잘려서 정작 중요한 키워드가 보이지 않는 일도 생깁니다.</p>
+        <p>또 하나, 검색 결과 요약문에 기호가 눈에 띄게 남으면 글의 신뢰도가 떨어져 보입니다. 같은 내용이라면 기호가 적은 제목이 더 깔끔하게 읽힙니다.</p>
+
+        <h3>제목에서 피하는 것이 좋은 문자</h3>
+        <ul>
+          <li>괄호와 대괄호: ( ), [ ]</li>
+          <li>가운뎃점, 파이프, 슬래시: · | /</li>
+          <li>문장부호: ! ? , ~ …</li>
+          <li>이모지와 특수문자: ★, ▶, #, @, %</li>
+          <li>검색어와 무관한 장식용 기호</li>
+        </ul>
+        <p>참고로 띄어쓰기와 숫자, 한글은 그대로 써도 됩니다. ‘3월’, ‘2027’ 같은 숫자는 검색에 유리한 재료이니 살려 두세요.</p>
+
+        <h3>안전한 제목 공식</h3>
+        <p>제목은 다음 세 가지 조건을 채우는 것이 좋습니다. 첫째, 한글·숫자·띄어쓰기만 사용합니다. 둘째, 길이는 12~45자, 가장 좋은 구간은 25~35자입니다. 셋째, 핵심 키워드를 제목 앞쪽에 둡니다.</p>
+        <p>예를 들어 ‘2027 근로장려금 신청자격 소득기준 3월 5월 신청 전 3가지’는 기호 없이 30자 안팎이면서 검색어를 앞에 두었고, 숫자로 시선을 끄는 좋은 예입니다.</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>피할 제목</th><th>고친 제목</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>[2027] 근로장려금, 신청 자격 총정리!!</td><td>2027 근로장려금 신청자격 소득기준 총정리</td></tr>
+              <tr><td>보일러 03/16/01 에러? 원인과 해결</td><td>보일러 03 16 01 에러코드 원인과 해결법</td></tr>
+              <tr><td>가성비 노트북 TOP5 · 2027년</td><td>2027 가성비 노트북 추천 5가지 비교</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>제목을 다듬는 3단계</h3>
+        <ol>
+          <li><b>검색어 먼저 정하기</b> — 독자가 실제로 검색창에 칠 만한 두세 단어를 먼저 정합니다. 예: ‘근로장려금 신청자격’, ‘근로장려금 소득기준’.</li>
+          <li><b>앞쪽에 키워드 두기</b> — 정한 키워드를 제목 맨 앞에 둡니다. 브랜드명이나 인사말을 앞에 두면 정작 검색어가 뒤로 밀립니다.</li>
+          <li><b>기호와 군더더기 덜어내기</b> — 느낌표, 괄호, 물결표, 이모지를 지우고, 남은 글자가 45자를 넘으면 덜 중요한 수식어부터 뺍니다.</li>
+        </ol>
+        <p>이 순서로 다듬으면 제목이 자연스럽게 ‘키워드 + 구체적 내용 + 숫자’의 형태로 정리됩니다. 예를 들어 ‘[속보] 2027 근로장려금 신청자격, 소득기준 완벽 정리!!’는 ‘2027 근로장려금 신청자격 소득기준 정리’처럼 바꿀 수 있습니다.</p>
+
+        <h3>숫자는 살리고 기호는 버리기</h3>
+        <p>숫자는 검색 결과에서 눈에 잘 띄고 사용자가 기대하는 정보의 크기를 알려 줍니다. ‘3가지’, ‘5월’, ‘7500원’, ‘2027’처럼 실제 내용과 맞는 숫자를 제목에 하나 넣어 보세요. 다만 날짜나 금액 뒤에 붙는 수식어는 빼도 뜻이 통하면 함께 정리하는 편이 좋습니다.</p>
+
+        <h3>제목을 바꾼 뒤에는</h3>
+        <p>이미 발행한 글의 제목을 고칠 때는 한 번에 하나씩 바꾸고 며칠 지켜보는 것이 좋습니다. 제목만 바꿔도 검색 결과와 클릭률이 달라질 수 있으니, 수정 후 블로그 레이더에서 다시 점검해 노출 상태를 확인해 보세요.</p>
+
+        <div class="tip-box"><b>핵심 요약:</b> 발행 전 검사 탭의 ‘포스팅 제목’ 칸에 제목을 붙여 넣으면 특수기호와 글자 수를 바로 알려 드립니다. 기호가 하나라도 남아 있으면 발행 전에 지우는 습관만으로 미노출 위험이 크게 줄어듭니다.</div>
+      </div>
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+    </article>
+
+    <!-- 칼럼 3 -->
+    <article class="card guide-article hidden" id="guide-3">
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+      <header class="guide-head">
+        <span class="guide-tag">본문 위생</span>
+        <h2>본문에 남은 마크다운 기호가 색인을 방해하는 이유</h2>
+        <p class="article-meta">읽는 시간 약 4분 · 블로그 레이더 편집팀</p>
+      </header>
+      <div class="guide-body">
+        <p>메모장이나 인공지능 도구로 원고 초안을 받으면 ‘## 소제목’, ‘**굵게**’, ‘|---|’ 같은 표 기호가 섞여 있는 경우가 많습니다. 이걸 그대로 복사해서 블로그에 붙여넣으면 기호가 글자 그대로 남습니다.</p>
+
+        <h3>실제로 어떤 일이 생기나요</h3>
+        <ul>
+          <li>‘|---|’ 같은 표 구분선이 그대로 노출되어 표가 깨지고 모바일에서 잘립니다.</li>
+          <li>‘##’가 문장 앞에 남아 소제목처럼 보이지 않습니다.</li>
+          <li>‘**’가 글자 양쪽에 붙어 가독성을 떨어뜨립니다.</li>
+          <li>검색 결과 요약문에 기호가 섞여 들어가 글 품질이 낮아 보입니다.</li>
+          <li>비슷한 형태의 원고가 많아 유사 문서로 판단될 위험이 있습니다.</li>
+        </ul>
+        <p>특히 표 구분선은 검색 결과에서 제목 아래 요약문으로 발췌될 때 기호가 그대로 보일 수 있어서 가장 먼저 지워야 하는 기호입니다.</p>
+
+        <h3>발행 전에 바꾸는 방법</h3>
+        <ul>
+          <li><b>소제목</b>: ‘■ 1. 핵심 요약’ 또는 ‘1. 핵심 요약’처럼 일반 문장으로</li>
+          <li><b>굵게</b>: 문장 자체를 짧고 분명하게 쓰거나, 꼭 필요하면 편집기 기능으로 굵게 처리</li>
+          <li><b>표</b>: 본문 텍스트 표 대신 인포그래픽 이미지 1장으로 제작해 넣기</li>
+          <li><b>인용</b>: ‘&gt;’ 대신 줄바꿈과 ‘–’ 또는 문장으로 표현</li>
+          <li><b>코드</b>: 백틱 기호 없이 일반 텍스트로</li>
+        </ul>
+
+        <h3>자주 놓치는 기호</h3>
+        <p>눈에 잘 안 띄는 기호도 있습니다. 글 맨 앞의 ‘#’, 리스트 기호 ‘-’로 시작한 줄, 이모지 뒤에 붙은 특수문자, 복사 과정에서 남은 줄임표 등입니다. 이런 기호는 검색 노출뿐 아니라 모바일 화면에서 글자 줄이 어긋나 보이는 원인이 되기도 합니다.</p>
+
+        <h3>점검하는 습관</h3>
+        <p>원고를 다 쓴 다음 발행 전 검사 탭에 붙여 넣어 보세요. ‘마크다운 기호 검출’ 항목이 비어 있으면 안전합니다. 이미 발행된 글이라면 글 정밀진단에서 ‘마크다운 기호 노출 발견’ 처방이 나온 글부터 차례로 고치는 것이 효율적입니다.</p>
+
+        <h3>표를 이미지로 바꿀 때 체크포인트</h3>
+        <ul>
+          <li>행과 열의 제목을 굵게 쓰고, 숫자는 오른쪽에 맞춰 정렬합니다.</li>
+          <li>한 장에 표는 하나만 담고, 행이 많으면 두 장으로 나눕니다.</li>
+          <li>줄무늬 배경이나 구분선을 옅게 깔아 눈이 따라가기 쉽게 합니다.</li>
+          <li>이미지 아래 문장으로 표의 핵심을 한두 문장 요약해 둡니다.</li>
+        </ul>
+        <p>검색 결과에서 표가 이미지로 처리되면 텍스트 표보다 깔끔하게 보이고, 모바일 화면에서 가로 스크롤이 생기는 문제도 줄어듭니다.</p>
+
+        <h3>복사·붙여넣기에서 생기는 흔적</h3>
+        <p>문서 편집기에서 가져온 원고에는 눈에 보이지 않는 서식이 함께 붙는 경우가 있습니다. 원문 그대로 붙여넣으면 글자 앞뒤에 별표나 샵이 따라옵니다. 편집기에 ‘서식 없이 붙여넣기’ 기능이 있다면 그걸 쓰고, 없다면 메모장에 한 번 옮겼다가 다시 복사하는 방법으로 기호를 걸러낼 수 있습니다.</p>
+
+        <h3>이미 발행한 글에서 발견했다면</h3>
+        <p>수정 화면에서 바꾸려는 문장을 찾아 기호만 지우고 저장하면 됩니다. 여러 글이 한꺼번에 걸렸다면 정밀진단에서 ‘마크다운 기호 노출 발견’ 처방이 나온 글부터 처리하고, 수정한 뒤 하루쯤 지나 다시 점검해 보세요.</p>
+
+        <div class="tip-box"><b>핵심 요약:</b> 표는 텍스트가 아니라 이미지로, 강조는 기호가 아니라 문장으로. 복사해서 붙여넣을 때는 ‘서식 없이 붙여넣기’를 습관화하면 마크다운 기호가 섞이는 일을 줄일 수 있습니다.</div>
+      </div>
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+    </article>
+
+    <!-- 칼럼 4 -->
+    <article class="card guide-article hidden" id="guide-4">
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+      <header class="guide-head">
+        <span class="guide-tag">키워드</span>
+        <h2>핵심 키워드와 롱테일 키워드, 몇 번 넣어야 할까</h2>
+        <p class="article-meta">읽는 시간 약 4분 · 블로그 레이더 편집팀</p>
+      </header>
+      <div class="guide-body">
+        <p>‘키워드를 몇 번 넣어야 하느냐’는 질문은 블로그를 하는 사람이라면 누구나 한 번은 합니다. 정답은 하나의 숫자가 아니라 위치와 간격입니다.</p>
+
+        <h3>핵심 키워드 — 3~7회, 자연스럽게</h3>
+        <ul>
+          <li>제목 앞쪽에 1회</li>
+          <li>첫 문단에 1회</li>
+          <li>본문 전체에서 3~7회 (10회를 넘기지 않기)</li>
+          <li>소제목에 1~2회</li>
+        </ul>
+        <p>글자 대비 밀도로 따지면 1~2% 안팎이 적당합니다. 예를 들어 2,500자 글이라면 핵심 키워드가 4~7회 들어가는 것이 자연스럽습니다. 키워드가 반복될수록 좋다고 생각해 같은 단어를 문장마다 넣으면, 오히려 읽기 불편하고 과다 반복으로 판단될 수 있습니다.</p>
+
+        <h3>롱테일 키워드 — 2어절 조합 2~4종</h3>
+        <p>롱테일 키워드는 두 개 이상의 단어가 묶인 구체적인 검색어입니다. 예를 들어 핵심 키워드가 ‘국민연금 보험료율’이라면 ‘2027 국민연금’, ‘보험료율 인상’, ‘월급 7500원’ 같은 조합이 롱테일입니다. 이런 조합을 2~4종 준비해 각각 2~3회씩 본문에 녹입니다.</p>
+
+        <h3>어디에 배치할까요</h3>
+        <ol>
+          <li>첫 문단: 핵심 키워드와 롱테일 조합 1개를 자연스럽게</li>
+          <li>소제목: 질문형이나 핵심 키워드가 포함된 짧은 문장</li>
+          <li>중간 문단: 계산 예시나 사례를 설명하며 롱테일 조합 반복</li>
+          <li>이미지 캡션과 요약 문단: 핵심 키워드 재확인</li>
+          <li>마무리: 정리 문장에 핵심 키워드 1회</li>
+        </ol>
+
+        <h3>과다 반복보다 좋은 대체 방법</h3>
+        <p>같은 단어를 억지로 늘리는 대신, 같은 뜻의 다른 표현이나 사례를 덧붙여 보세요. ‘보험료율’을 반복하는 대신 ‘낸 금액의 비율’로 풀어 쓴다든지, 실제 숫자를 예로 드는 방식이 읽는 사람에게도 더 도움이 됩니다.</p>
+
+        <h3>키워드 밀도, 계산해 보기</h3>
+        <p>밀도는 ‘핵심 키워드가 차지한 글자 수 ÷ 전체 글자 수’로 어림합니다. 2,500자 글에서 5글자짜리 키워드 ‘국민연금 보험’이 5번 들어가면 25 ÷ 2,500 = 1% 수준입니다. 이 정도면 읽는 흐름을 해치지 않으면서 주제를 분명하게 보여 줍니다. 글자 수가 조금 적다면 4~5회, 많다면 6~7회까지 늘려도 괜찮습니다.</p>
+
+        <h3>자주 묻는 질문</h3>
+        <p><b>키워드를 제목에 두 번 넣어도 되나요?</b><br>제목에 같은 단어를 억지로 두 번 반복하면 읽기 불편해집니다. ‘2027 국민연금 보험료율 인상’처럼 검색어가 자연스럽게 한 번 들어가면 충분합니다.</p>
+        <p><b>관련 없는 키워드를 많이 넣으면 유리한가요?</b><br>주제와 맞지 않는 단어를 나열하면 글의 주제가 흐려지고, 읽는 사람도 바로 이탈합니다. 실제 내용을 설명하는 단어만 쓰는 것이 가장 좋습니다.</p>
+        <p><b>소제목에도 키워드를 넣어야 하나요?</b><br>소제목은 독자가 글을 훑을 때 길잡이 역할을 합니다. 핵심 키워드를 넣은 질문형 소제목을 1~2개 두면 검색엔진과 독자 모두에게 도움이 됩니다.</p>
+
+        <div class="tip-box"><b>점검 기준:</b> 핵심 키워드가 3회 미만이면 부족, 10회를 넘으면 과다입니다. 블로그 레이더 글 정밀진단에서 ‘핵심 키워드 빈도’와 ‘반복 롱테일 조합’을 확인해 보세요.</div>
+      </div>
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+    </article>
+
+    <!-- 칼럼 5 -->
+    <article class="card guide-article hidden" id="guide-5">
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+      <header class="guide-head">
+        <span class="guide-tag">이미지</span>
+        <h2>이미지 5장 구성을 위한 실전 가이드</h2>
+        <p class="article-meta">읽는 시간 약 4분 · 블로그 레이더 편집팀</p>
+      </header>
+      <div class="guide-body">
+        <p>글자만 빽빽한 글보다, 내용을 한눈에 보여 주는 이미지가 들어간 글이 끝까지 읽힙니다. 블로그 레이더는 이미지 5장 이상(썸네일 포함)을 권장합니다. 어디에 무엇을 넣어야 하는지 순서대로 정리했습니다.</p>
+
+        <h3>5장의 역할 분담</h3>
+        <ol>
+          <li><b>1장 · 1:1 썸네일</b> — 가장 큰 글씨로 핵심 숫자나 한 줄 훅</li>
+          <li><b>2장 · 핵심 요약 인포그래픽</b> — 글의 결론을 3~4줄로</li>
+          <li><b>3장 · 비교·수치 표 이미지</b> — 텍스트 표 대신 이미지로</li>
+          <li><b>4장 · 절차 흐름도</b> — 신청 순서나 해결 단계를 화살표로</li>
+          <li><b>5장 · 체크리스트 또는 자주 묻는 질문 카드</b></li>
+        </ol>
+
+        <h3>이미지가 좋아 보이는 기본 규칙</h3>
+        <ul>
+          <li>배경은 흰색이나 연한 파스텔처럼 밝게</li>
+          <li>한 장에 글자는 2줄, 16자 안팎으로 짧게</li>
+          <li>글자색은 두 가지 이내, 큰 제목은 작게 줄여도 바로 읽히게</li>
+          <li>강조 장치(아이콘·박스)는 한 개만</li>
+          <li>작은 글씨로 꾸미지 말고 군더더기를 빼기</li>
+        </ul>
+
+        <h3>자주 하는 실수</h3>
+        <ul>
+          <li>같은 사진을 여러 글에 반복 사용</li>
+          <li>다른 사람의 이미지를 출처 없이 사용</li>
+          <li>이미지 안의 글자와 본문 내용이 따로 놀기</li>
+          <li>텍스트 표를 그대로 캡처해 글자가 뭉개지게 넣기</li>
+        </ul>
+        <p>이미지 안의 문장은 본문의 핵심 키워드와 맞물려야 합니다. 검색엔진이 이미지 주변의 문장과 캡션을 함께 읽기 때문에, 이미지 캡션에도 핵심 키워드를 한 번 넣어 주면 좋습니다.</p>
+
+        <h3>썸네일 만드는 순서</h3>
+        <ol>
+          <li>정사각형(1:1) 크기로 빈 캔버스를 엽니다.</li>
+          <li>흰색이나 아주 연한 색으로 배경을 칠합니다.</li>
+          <li>가장 알리고 싶은 숫자나 단어를 아주 크게 배치합니다.</li>
+          <li>두 줄을 넘지 않도록 글자를 줄이고, 색은 두 가지 이내로 맞춥니다.</li>
+          <li>작게 줄여 보았을 때도 첫 단어와 숫자가 읽히는지 확인합니다.</li>
+        </ol>
+        <p>썸네일은 목록에서 가장 먼저 보이는 얼굴입니다. 글의 내용을 다 담으려 하기보다, 독자가 ‘이 글은 나에게 필요하다’고 느낄 한 가지 포인트만 남기는 것이 좋습니다.</p>
+
+        <h3>캡션과 대체 설명도 글의 일부</h3>
+        <p>이미지 아래에 짧은 설명을 붙이면 읽는 사람이 이미지의 의미를 더 쉽게 이해합니다. 예를 들어 ‘[표] 2027년 신청 일정 한눈에 보기’처럼 한 줄로 요약하고, 본문의 핵심 키워드를 한 번 자연스럽게 넣어 보세요. 시각적으로도 글의 리듬이 살아납니다.</p>
+
+        <h3>이미지가 부족할 때 우선순위</h3>
+        <p>시간이 없다면 모든 이미지를 새로 만들기보다 효과가 큰 것부터 채우세요. 첫째는 썸네일, 둘째는 표나 숫자 요약 이미지입니다. 나머지 한두 장은 본문의 단계나 체크리스트를 간단한 박스로 정리하는 정도로도 충분합니다. 같은 템플릿을 색만 바꿔 여러 글에 쓰면 제작 속도도 훨씬 빨라집니다.</p>
+
+        <h3>이미지와 본문을 연결하기</h3>
+        <p>이미지를 넣을 때는 ‘위 표에서 보듯이’, ‘아래 순서대로 따라 하시면 됩니다’처럼 본문에서 이미지를 한 번 언급해 주세요. 글과 그림이 따로 놀지 않게 엮어 주면 독자가 스크롤을 내리다가도 흐름을 놓치지 않습니다.</p>
+
+        <div class="tip-box"><b>바쁘다면:</b> 최소한 ‘썸네일 1장 + 요약 인포그래픽 1장 + 표 이미지 1장’부터 시작해 보세요. 발행 전 검사 탭에서 예정 이미지 수를 입력하면 부족한지 바로 알려 드립니다.</div>
+      </div>
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+    </article>
+
+    <!-- 칼럼 6 -->
+    <article class="card guide-article hidden" id="guide-6">
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+      <header class="guide-head">
+        <span class="guide-tag">주제 집중도</span>
+        <h2>C-Rank 관점의 주제 집중도와 발행 주기 관리</h2>
+        <p class="article-meta">읽는 시간 약 4분 · 블로그 레이더 편집팀</p>
+      </header>
+      <div class="guide-body">
+        <p>C-Rank는 블로그의 주제 전문성과 활동성을 바탕으로 검색 노출에 참고한다고 알려진 개념입니다. 공식 점수가 공개되어 있지 않기 때문에, 블로그 레이더에서도 공개된 글 목록과 카테고리 비중을 바탕으로 한 추정치로 보여 드립니다.</p>
+
+        <h3>주제 집중도 — 한 우물을 파는가</h3>
+        <p>블로그에 잡담, 리뷰, 여행, 정보 글이 뒤섞여 있으면 검색엔진이 이 블로그가 무엇을 잘하는 곳인지 판단하기 어렵습니다. 가장 큰 카테고리 하나가 전체 글의 60~70% 이상을 차지하도록 주제를 좁히는 것이 좋습니다. 반대로 한 카테고리에 95% 이상 몰려 있고 다른 주제가 전혀 없다면, 세부 주제를 2~3개로 나눠 보는 것을 고려해 보세요.</p>
+
+        <h3>발행 주기 — 꾸준함이 힘</h3>
+        <p>일주일에 몰아서 열 편을 쓰는 것보다, 일정한 간격으로 꾸준히 발행하는 것이 유리합니다. 최근 30일 안에 발행한 글이 꾸준히 쌓이는지 ‘최근 30일 발행’ 수치로 확인해 보세요. 하루 1~3편 정도의 일정한 리듬이 현실적입니다.</p>
+
+        <h3>카테고리는 5~8개 이하로</h3>
+        <p>카테고리가 너무 많으면 주제가 흩어져 보입니다. 블로그 성격에 맞게 5~8개 이하로 정리하고, 카테고리 이름을 실제 검색 키워드와 비슷하게 짓는 것도 도움이 됩니다.</p>
+
+        <h3>활동성도 함께</h3>
+        <p>이웃과의 댓글·공감 같은 커뮤니티 활동도 블로그가 살아 있다는 신호입니다. 다만 과도한 반복 활동은 역효과가 날 수 있으니 평소 페이스대로 꾸준히 하는 정도가 좋습니다.</p>
+
+        <h3>주제 집중도, 숫자로 보기</h3>
+        <p>최근 글 50개를 기준으로 카테고리 비중을 계산해 봅시다. 예를 들어 ‘생활 정보’ 30개, ‘가전 에러’ 12개, ‘세금 환급’ 5개, ‘잡담’ 3개라면 상위 카테고리 비중은 60%입니다. 이런 구성이면 ‘생활 정보’와 ‘가전 에러’를 두 축으로 잡고 잡담 글의 비중을 줄여 나가는 것이 좋습니다. 반대로 카테고리 네 개가 25%씩 고르게 나뉘어 있다면 어느 주제로 좁힐지 먼저 정해야 합니다.</p>
+
+        <h3>일주일 발행 계획 예시</h3>
+        <ul>
+          <li>월·수·금: 핵심 주제의 정보 글 1편씩 (각 2,000자 이상)</li>
+          <li>화·목: 비교적 짧은 질문 답변 글이나 사례 글</li>
+          <li>주말: 그 주에 올린 글을 돌아보고 다음 주제를 정리하는 시간</li>
+        </ul>
+        <p>매일 같은 시간대에 올리기 어렵다면 요일을 정해 두는 정도로도 리듬이 생깁니다. 중요한 것은 몰아서 쓰지 않고 꾸준히 이어 가는 것입니다.</p>
+
+        <h3>주제가 흩어졌을 때 정리하는 방법</h3>
+        <p>이미 쓴 글은 지우지 말고, 앞으로 쓰는 글의 주제를 한두 축으로 좁히는 것부터 시작해 보세요. 예전 글 중 조회수가 높은 것을 골라 비슷한 주제로 후속 글을 쓰면, 독자도 찾기 쉽고 검색엔진에도 블로그의 주제가 분명하게 전달됩니다. 필요 없는 카테고리는 이름을 비워 두거나 새 글을 넣지 않아 점차 비중을 줄일 수 있습니다.</p>
+
+        <div class="tip-box"><b>확인 방법:</b> 블로그 레이더의 ‘카테고리 집중도’ 표에서 상위 카테고리 비중을 보세요. 60~70% 부근이면 좋고, 30% 아래로 떨어지면 주제를 좁히는 것을 검토해 보세요. 수치는 공개 글 목록 50개를 바탕으로 한 참고용 추정입니다.</div>
+      </div>
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+    </article>
+
+    <!-- 칼럼 7 -->
+    <article class="card guide-article hidden" id="guide-7">
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+      <header class="guide-head">
+        <span class="guide-tag">문체 · 체류시간</span>
+        <h2>D.I.A.+ 관점의 문체와 체류시간 설계</h2>
+        <p class="article-meta">읽는 시간 약 4분 · 블로그 레이더 편집팀</p>
+      </header>
+      <div class="guide-body">
+        <p>D.I.A.+는 ‘사람이 읽기에 충분히 도움이 되는 문서인가’를 평가하는 방향을 말합니다. 정리된 정보만 나열한 보고서 같은 글보다, 경험과 관점이 담긴 글을 독자도 검색엔진도 더 높게 봅니다.</p>
+
+        <h3>보고서체를 벗어나기</h3>
+        <p>‘~다음과 같습니다’, ‘~하는 것이 좋습니다’가 문단마다 반복되면 읽는 사람이 금방 지칩니다. ‘~하더라고요’, ‘~거든요’, ‘~입니다’를 자연스럽게 섞어 말하듯 쓰는 것이 좋습니다.</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>보고서 같은 문장</th><th>사람이 쓰는 문장</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>신청 기간은 다음과 같습니다.</td><td>신청 기간은 3월 1일부터 5월 31일까지예요. 헷갈리면 이 날짜만 기억하시면 됩니다.</td></tr>
+              <tr><td>서류를 준비하는 것이 좋습니다.</td><td>서류는 미리 챙겨 두는 편이 마음이 편하더라고요.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>나의 관점을 한 곳 이상</h3>
+        <p>정보 요약만으로 끝내지 말고, ‘이 조건이면 넘기셔도 됩니다’, ‘이건 무조건 먼저 확인하세요’처럼 글쓴이의 판단을 한두 문장 넣어 보세요. 없는 체험담을 지어내지 않아도, 기준을 정리해 주는 것만으로 충분합니다.</p>
+
+        <h3>체류시간을 늘리는 구조</h3>
+        <ol>
+          <li>첫 3~4문장 안에 글의 결론과 도움 받을 내용을 요약합니다.</li>
+          <li>5~6개 소제목으로 내용을 나눕니다.</li>
+          <li>문단은 3~5줄 단위로 끊어 모바일에서 읽기 편하게 합니다.</li>
+          <li>중간에 표 이미지, 체크리스트, 예시를 배치해 숨 쉴 곳을 만듭니다.</li>
+          <li>말미에 댓글로 생각을 묻는 질문을 한 줄 둡니다.</li>
+        </ol>
+        <p>체류시간은 글자 수만으로 결정되지 않습니다. 독자가 ‘다음에 무엇이 나올까’ 궁금하게 만드는 소제목과, 스크롤 중간에 눈을 쉬게 하는 이미지가 함께 있어야 합니다.</p>
+
+        <h3>도입부를 바꾸면 끝까지 읽힙니다</h3>
+        <p>‘최근 제도가 변경되었습니다. 이에 따라 다음과 같은 내용을 정리하고자 합니다’로 시작하면 독자는 두 문장 만에 나가 버립니다. 대신 ‘이번 달부터 달라지는 내용 때문에 헷갈려하시는 분이 많더라고요. 꼭 확인해야 할 세 가지만 짧게 정리해 드릴게요’처럼 독자의 상황을 먼저 짚어 주세요. 같은 정보라도 끝까지 읽히는 글이 됩니다.</p>
+
+        <h3>말미 질문의 예</h3>
+        <ul>
+          <li>‘여러분은 어떤 순서로 준비하고 계신가요?’</li>
+          <li>‘이 중에서 가장 헷갈리는 항목은 무엇인가요?’</li>
+          <li>‘적용해 보시고 달라진 점이 있다면 댓글로 알려 주세요.’</li>
+        </ul>
+        <p>질문은 부담 없이 답할 수 있는 것으로 고릅니다. 댓글을 억지로 요구하거나 클릭·이동을 유도하는 문장은 피해야 합니다.</p>
+
+        <h3>문체를 점검하는 방법</h3>
+        <p>글을 다 쓴 다음 소리 내어 한 번 읽어 보면 보고서체가 어디에 남았는지 쉽게 찾을 수 있습니다. ‘~입니다’가 세 문단 연속으로 반복됐다면 한두 곳을 ‘~하더라고요’, ‘~거든요’ 같은 말투로 바꿔 보세요. 단, 너무 가볍게만 흐르지 않도록 사실을 전달하는 문장은 또박또박하게 쓰는 것이 좋습니다.</p>
+
+        <div class="tip-box"><b>기준:</b> 공백 제외 2,000~3,000자, 소제목 5~6개, 말미 질문 1줄. 글 정밀진단의 ‘D.I.A.+’ 점수와 ‘말미 댓글·공감 유도 질문 포함’ 항목을 확인해 보세요.</div>
+      </div>
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+    </article>
+
+    <!-- 칼럼 8 -->
+    <article class="card guide-article hidden" id="guide-8">
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+      <header class="guide-head">
+        <span class="guide-tag">체크리스트</span>
+        <h2>발행 전 10분 사전 점검 체크리스트</h2>
+        <p class="article-meta">읽는 시간 약 3분 · 블로그 레이더 편집팀</p>
+      </header>
+      <div class="guide-body">
+        <p>발행 버튼을 누르기 전 10분만 투자하면 고칠 수 있는 실수를 미리 막을 수 있습니다. 아래 항목을 위에서부터 하나씩 확인해 보세요.</p>
+
+        <h3>제목</h3>
+        <ul>
+          <li>한글·숫자·띄어쓰기만 사용했는가</li>
+          <li>길이 12~45자 안인가</li>
+          <li>핵심 키워드가 제목 앞쪽에 있는가</li>
+        </ul>
+
+        <h3>본문</h3>
+        <ul>
+          <li>공백 제외 2,000자 이상인가</li>
+          <li>소제목이 3개 이상(권장 5~6개)인가</li>
+          <li>마크다운 기호(‘##’, ‘**’, ‘|---|’, 백틱, ‘&gt;’)가 남지 않았는가</li>
+          <li>‘무료’, ‘최저가’, ‘100% 보장’ 같은 상업성 표현이 과하지 않은가</li>
+          <li>말미에 댓글·공감을 이끄는 질문 한 줄이 있는가</li>
+        </ul>
+
+        <h3>이미지</h3>
+        <ul>
+          <li>썸네일 1장을 포함해 5장 이상인가</li>
+          <li>글 내용을 요약한 직접 제작 이미지가 들어갔는가</li>
+          <li>같은 이미지를 반복 사용하지 않았는가</li>
+        </ul>
+
+        <h3>설정</h3>
+        <ul>
+          <li>글의 ‘검색 허용’이 켜져 있는가</li>
+          <li>공개 범위가 전체 공개인가</li>
+          <li>카테고리가 주제와 맞는가</li>
+        </ul>
+
+        <h3>화면에서 30초 만에 하는 방법</h3>
+        <p>블로그 레이더의 ‘발행 전 검사’ 탭에 제목·키워드·본문을 붙여 넣고 이미지 수를 입력하면 예상 SEO 적합도가 점수로 나옵니다. 이 검사는 브라우저 안에서만 계산되며 원고를 서버로 보내지 않습니다. 80점 이상이 나오면 안심하고 발행해도 좋습니다.</p>
+
+        <h3>예상 점수는 이렇게 봅니다</h3>
+        <ul>
+          <li><b>90점 이상</b>: 발행해도 좋은 상태. 제목·분량·이미지·구조가 고루 갖춰졌습니다.</li>
+          <li><b>75~89점</b>: 한두 항목만 보완하면 좋습니다. 경고로 표시된 항목을 우선 처리하세요.</li>
+          <li><b>60~74점</b>: 분량이나 이미지, 마크다운 기호 중 큰 감점 요소가 있습니다.</li>
+          <li><b>60점 미만</b>: 제목과 본문을 다시 다듬는 것이 좋습니다. 발행 후 수정보다 발행 전 수정이 훨씬 편합니다.</li>
+        </ul>
+
+        <h3>발행 직전 마지막 30초</h3>
+        <ol>
+          <li>제목을 복사해 검색창에 넣어 검색어로 자연스러운지 확인합니다.</li>
+          <li>본문 맨 끝이 질문으로 끝나는지 봅니다.</li>
+          <li>글 설정에서 ‘검색 허용’과 공개 범위를 확인합니다.</li>
+          <li>카테고리를 마지막으로 고릅니다.</li>
+        </ol>
+        <p>이 네 단계만 기억해도 설정 실수나 제목 실수로 글을 놓치는 일이 크게 줄어듭니다.</p>
+
+        <h3>자주 놓치는 세 가지</h3>
+        <ol>
+          <li><b>본문 첫 문단에 키워드가 없는 경우</b> — 제목에만 넣고 첫 문단을 인사말로 채우면 검색엔진이 주제를 늦게 파악합니다.</li>
+          <li><b>말미 질문이 빠진 경우</b> — 마무리가 ‘이상입니다’로 끝나면 댓글을 이끌기 어렵습니다.</li>
+          <li><b>발행 후 설정을 바꾸는 경우</b> — 검색 허용과 카테고리는 발행 전에 정하는 것이 안전합니다.</li>
+        </ol>
+
+        <div class="tip-box"><b>핵심 요약:</b> 제목 → 분량 → 소제목 → 마크다운 → 상업성 표현 → 이미지 → 검색 허용. 이 일곱 가지만 기억해도 미노출로 이어지는 흔한 실수를 대부분 막을 수 있습니다.</div>
+      </div>
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+    </article>
+
+    <!-- 칼럼 9 -->
+    <article class="card guide-article hidden" id="guide-9">
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+      <header class="guide-head">
+        <span class="guide-tag">설정 점검</span>
+        <h2>검색 허용 설정과 비공개 · 차단 글 정리법</h2>
+        <p class="article-meta">읽는 시간 약 3분 · 블로그 레이더 편집팀</p>
+      </header>
+      <div class="guide-body">
+        <p>글이 검색에서 안 보이는 이유가 글 내용이 아니라 설정 때문인 경우가 생각보다 많습니다. 좋은 글을 써 놓고도 설정 한 칸 때문에 노출되지 않는다면 너무 아깝습니다.</p>
+
+        <h3>‘검색 허용’이 꺼진 글</h3>
+        <p>글쓰기 설정에서 ‘검색 허용’을 체크 해제하면, 글이 전체 공개 상태여도 검색 결과에 나오지 않습니다. 블로그 레이더의 목록에서 ‘검색비허용’ 표시가 붙고 곧바로 미노출로 표시되는 글은 이 경우입니다. 수정 화면에서 설정을 바꿔 주면 다시 검색될 수 있습니다.</p>
+
+        <h3>비공개 글과 차단 글</h3>
+        <p>비공개 글은 나만 볼 수 있어서 검색 노출이 되지 않습니다. 오래전에 써 둔 비공개 글이 쌓여 있다면, 공개해도 괜찮은 글은 공개로 전환하고 필요 없는 글은 정리하는 것이 블로그 전체 주제를 깔끔하게 만드는 데 도움이 됩니다.</p>
+
+        <h3>정리 루틴</h3>
+        <ol>
+          <li>카테고리별 글 목록에서 비공개·차단 글을 찾아 상태를 확인합니다.</li>
+          <li>공개해도 되는 글은 검색 허용을 켜고 공개로 바꿉니다.</li>
+          <li>주제와 맞지 않는 글은 삭제하거나 비공개로 유지합니다.</li>
+          <li>정리한 뒤 블로그 레이더에서 다시 조회해 목록이 깨끗해졌는지 확인합니다.</li>
+        </ol>
+
+        <h3>조금 더 살펴볼 설정</h3>
+        <p>블로그 설정 메뉴에는 검색 노출과 관련된 공개 범위 항목이 있습니다. 이웃 공개나 일부 공개로 되어 있으면 검색엔진에 그대로 노출되지 않을 수 있으니, 전체 공개로 해도 괜찮은 글인지 한 번 더 점검해 보세요.</p>
+
+        <h3>검색 허용 여부를 확인하는 순서</h3>
+        <ol>
+          <li>블로그 관리 화면에서 글 목록으로 들어갑니다.</li>
+          <li>점검할 글을 열어 수정 화면으로 이동합니다.</li>
+          <li>글쓰기 화면 아래쪽의 공개 설정에서 ‘검색 허용’ 항목을 찾습니다.</li>
+          <li>꺼져 있다면 체크하고 저장합니다.</li>
+          <li>하루 정도 지난 뒤 블로그 레이더에서 다시 점검합니다.</li>
+        </ol>
+
+        <h3>자주 묻는 질문</h3>
+        <p><b>비공개 글을 공개로 바꾸면 예전 글도 검색에 나오나요?</b><br>공개로 바꾼 뒤 검색이 반영되기까지 시간이 걸릴 수 있습니다. 설정 변경 후 며칠 지켜보고, 그래도 안 보이면 제목과 본문도 함께 점검해 보세요.</p>
+        <p><b>글을 지우고 다시 쓰면 더 빨리 노출되나요?</b><br>보통은 기존 글을 수정하는 편이 좋습니다. 삭제하면 그동안 글에 쌓인 반응과 검색 기록도 함께 없어지기 때문입니다.</p>
+
+        <h3>비공개 글, 다 공개해야 할까요?</h3>
+        <p>아니요. 주제와 맞지 않거나 지금은 맞지 않는 글은 굳이 공개로 바꿀 필요가 없습니다. 비공개 글이 많다고 해서 검색 노출이 직접 줄어드는 것은 아니지만, 정리해 둬야 블로그가 어떤 주제를 다루는 곳인지 파악하기 쉬워집니다. 공개로 바꿀 글은 내용이 지금도 도움이 되는지 한 번 더 읽어 보고, 필요하면 제목과 표현을 다듬은 뒤 설정을 바꾸는 순서가 좋습니다.</p>
+
+        <div class="tip-box"><b>미노출 글을 점검할 때는</b> 본문보다 글 설정을 먼저 확인해 보세요. 설정은 한 번만 바꾸면 끝나는 경우가 많아 가장 빠른 해결책이 됩니다.</div>
+      </div>
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+    </article>
+
+    <!-- 칼럼 10 -->
+    <article class="card guide-article hidden" id="guide-10">
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+      <header class="guide-head">
+        <span class="guide-tag">재점검 루틴</span>
+        <h2>색인 대기 기간과 발행 후 재점검 루틴</h2>
+        <p class="article-meta">읽는 시간 약 3분 · 블로그 레이더 편집팀</p>
+      </header>
+      <div class="guide-body">
+        <p>글을 발행했다고 해서 몇 초 만에 검색 결과에 나오는 것은 아닙니다. 블로그 레이더에서 ‘색인대기’가 보이는 것은 아직 검색이 글을 확인하지 않았거나 검색 결과에 반영하는 중이라는 뜻입니다.</p>
+
+        <h3>발행 후 어떻게 흘러갈까요</h3>
+        <ul>
+          <li>발행 직후~1시간: 대부분 색인대기</li>
+          <li>하루(24시간) 이내: 검색 반영이 진행되는 동안 색인대기</li>
+          <li>24~72시간: 대부분의 정상 글이 노출중으로 바뀜</li>
+          <li>72시간이 지나도 미노출: 점검이 필요한 시점</li>
+        </ul>
+
+        <h3>재점검 타이밍</h3>
+        <p>발행 직후에 한 번, 하루 뒤에 한 번, 사흘 뒤에 한 번 확인해 보세요. 블로그 레이더의 ‘현재 페이지 20개 검사’를 다시 누르면 최신 상태로 갱신됩니다. 즐겨찾기 저장을 해 두면 다음에 다시 들어왔을 때 한 번에 불러올 수 있습니다.</p>
+
+        <h3>색인대기가 길어질 때</h3>
+        <ul>
+          <li>글을 수정하고 재발행하기보다, 제목과 본문을 최종 점검해 둡니다.</li>
+          <li>앞선 글에서 이 글로 가는 내부 링크를 1~2개 넣어 줍니다.</li>
+          <li>카테고리와 검색 허용 설정을 다시 확인합니다.</li>
+          <li>조회수가 비슷한 다른 글도 함께 비교해 공통점을 찾아봅니다.</li>
+        </ul>
+
+        <h3>미노출이 계속될 때</h3>
+        <p>사흘을 넘겨도 미노출이라면 1번 칼럼에서 정리한 원인을 순서대로 점검해 보세요. 수정이 필요하면 글을 삭제하고 다시 쓰기보다, 기존 글을 고치는 편이 더 안전합니다. 삭제하면 그동안 쌓인 반응과 검색 기록도 함께 사라지기 때문입니다.</p>
+
+        <h3>상태별 대응표</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>상태</th><th>의미</th><th>지금 할 일</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>노출중</b></td><td>검색 결과에서 확인됨</td><td>그대로 두고 다음 글에 집중</td></tr>
+              <tr><td><b>색인대기</b></td><td>발행 직후이거나 반영 중</td><td>24시간은 기다리며 다른 글 점검</td></tr>
+              <tr><td><b>미노출</b></td><td>검색 결과에서 찾을 수 없음</td><td>검색 허용 → 제목 → 마크다운 → 분량 순 점검</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>점검 기록을 남기는 방법</h3>
+        <p>매주 같은 요일에 ‘현재 페이지 20개 검사’를 돌리고 결과를 간단히 적어 두면, 어떤 수정이 효과가 있었는지 알기 쉽습니다. 예를 들어 ‘제목 기호를 지운 글은 다음 주에 노출중으로 바뀜’ 같은 기록이 쌓이면 내 블로그에 맞는 노하우가 됩니다. 자주 검사하면 검색 결과가 바뀌는 속도도 함께 느낄 수 있습니다.</p>
+
+        <h3>재점검 주기 정하기</h3>
+        <p>매일 전부를 다시 검사할 필요는 없습니다. 새 글이 올라온 주에는 발행 다음 날과 사흘 뒤에 한 번씩 확인하고, 조용한 주에는 주말에 한 번만 확인해도 충분합니다. 검사 결과는 글 전체를 한 번에 보기보다, 미노출이 보이는 글을 우선순위로 삼아 제목과 마크다운부터 차례로 손보는 것이 효율적입니다.</p>
+
+        <div class="tip-box"><b>기억할 기준:</b> 24시간은 기다려 주기, 72시간은 점검하기. 한 번에 많은 글을 고치기보다, 미노출 글 중 제목과 마크다운부터 차례로 정리해 보세요.</div>
+      </div>
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+    </article>
+
+    <!-- 칼럼 11 -->
+    <article class="card guide-article hidden" id="guide-11">
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+      <header class="guide-head">
+        <span class="guide-tag">성장 루틴</span>
+        <h2>등급 로드맵 읽는 법과 소통·일일 미션 실천법</h2>
+        <p class="article-meta">읽는 시간 약 5분 · 블로그 레이더 편집팀</p>
+      </header>
+      <div class="guide-body">
+        <p>내 블로그가 어느 자리에 있고, 어디까지 올라갈 수 있는지 보이면 매일 어떤 일을 해야 할지 훨씬 쉽게 정할 수 있습니다. 블로그 레이더의 ‘성장 · 미션’ 탭은 이 두 가지를 한 화면에 담았습니다.</p>
+
+        <h3>등급 로드맵은 참고용 추정 지표입니다</h3>
+        <p>등급 로드맵은 <b>입문 → 일반 → 준최적 1 → 준최적 2 → 준최적 3 → 준최적 4 → 준최적 5 → 최적 1 → 최적 2 → 최적 3+</b> 의 10단계로 구성됩니다. 다만 이 이름과 구간은 네이버가 공개한 공식 등급이 아니라, 공개된 블로그 정보(최근 글의 카테고리 집중도·발행 주기·제목 상태)와 노출 점검 결과를 바탕으로 만든 <b>참고용 추정 지표</b>입니다. 같은 이름의 등급을 쓰더라도 공식 수치와 다를 수 있으니 방향을 잡는 길잡이로만 활용해 주세요.</p>
+
+        <h3>내 위치를 읽는 법</h3>
+        <ul>
+          <li><b>단계 표시</b>: 현재 위치를 10단계 중 몇 번째인지로 보여 줍니다. 예를 들어 5 / 10단계이면 준최적 3에 해당합니다.</li>
+          <li><b>추정 구간</b>: 각 단계마다 ‘상위 20%권 추정’ 같은 참고 구간을 함께 표시합니다. 이 역시 공식 통계가 아닌 추정치입니다.</li>
+          <li><b>노출 점검 반영</b>: ‘현재 페이지 20개 검사’를 돌리면 실제 노출중 비율이 점수에 함께 반영됩니다.</li>
+        </ul>
+
+        <h3>다음 단계로 가는 네 가지 축</h3>
+        <ol>
+          <li><b>일 방문자</b>: 블로그 통계에서 직접 확인합니다. 단계가 올라갈수록 방문자 규모가 커지는 방향으로 잡으면 좋습니다.</li>
+          <li><b>포스팅 수</b>: 누적 글 수와 최근 30일 발행 수를 함께 봅니다. 매일 1편 또는 주 3~5편 같은 지속 가능한 리듬이 핵심입니다.</li>
+          <li><b>주제 집중도</b>: 가장 큰 카테고리 하나에 글의 60~70% 이상을 모으면 주제 신호가 또렷해집니다.</li>
+          <li><b>소통 · 체류 지표</b>: 댓글·답글·공감·이웃 활동과 평균 체류시간을 꾸준히 쌓습니다.</li>
+        </ol>
+
+        <h3>소통은 왜 도움이 될까요</h3>
+        <ul>
+          <li><b>체류시간 · 재방문 신호</b>: 댓글에 답글을 달면 같은 독자가 다시 들어와 글을 더 읽습니다.</li>
+          <li><b>신뢰도 · 주제 네트워크</b>: 같은 관심사 블로거와 오가는 댓글·공감은 주제 전문성과 활성 계정 신호를 보강합니다.</li>
+          <li><b>노출 · 확산 가속</b>: 발행 직후 자연스럽게 붙는 초기 반응은 신규 글에 긍정적입니다.</li>
+          <li><b>주의할 점</b>: 복붙 댓글이나 도배·매크로는 품질 하락과 활동 제한 위험을 키웁니다.</li>
+        </ul>
+
+        <h3>일일 미션 7가지를 매일</h3>
+        <p>‘성장 · 미션’ 탭의 일일 미션은 매일 자정(한국 시간)에 새로 시작되고, 오늘 체크한 내용은 이 브라우저에만 저장됩니다. 일곱 가지를 모두 채운 날은 연속 달성 일수가 하나 늘어납니다.</p>
+        <ol>
+          <li>포스팅 발행 1편 이상</li>
+          <li>같은 주제 이웃 글 공감 15~20개</li>
+          <li>진정성 있는 댓글 10~15개</li>
+          <li>내 글 댓글 답글 달기 100%</li>
+          <li>같은 분야 이웃·서로이웃 소통 5~10명</li>
+          <li>최근 발행 글 노출 점검 1회</li>
+          <li>이전 글 내부링크·품질 보강 1편</li>
+        </ol>
+
+        <div class="tip-box"><b>핵심 요약:</b> 등급 로드맵은 방향을 잡는 참고용 추정 지표입니다. 매일 전부를 완벽하게 하려 하기보다, 오늘의 미션 7가지를 꾸준히 체크하며 주제 집중도와 소통 리듬을 함께 쌓아 보세요.</div>
+      </div>
+      <button type="button" class="guide-back" data-guide-back>← 칼럼 목록으로</button>
+    </article>
+
+    <div class="ad-slot" data-ad-pos="guide"><span class="ad-label">광고</span></div>
+  </section>
+
+  <div class="ad-slot" data-ad-pos="bottom"><span class="ad-label">광고</span></div>
+
+  <footer class="site-foot">
+    <nav class="foot-links" aria-label="사이트 안내 링크">
+      <a href="about.html">서비스 소개</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="privacy.html">개인정보처리방침</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="terms.html">이용약관</a>
+    </nav>
+    <p class="foot-note">블로그 레이더는 네이버와 제휴하거나 보증받은 공식 서비스가 아닌 독립적인 비공식 진단 도구입니다. 노출 상태와 점수는 공개된 블로그 정보를 바탕으로 한 참고용 추정치입니다.</p>
+    <p class="foot-note">© 2026 블로그 레이더. 무료로 제공되는 진단 도구이며 광고 수익으로 운영됩니다.</p>
+  </footer>
+</div>
+
+<noscript>
+  <div style="max-width:640px;margin:24px auto;padding:16px;background:#fff;border-radius:12px;font-size:14px;line-height:1.6;color:#0F172A">
+    블로그 레이더의 실시간 조회와 진단 기능을 사용하려면 브라우저의 자바스크립트를 켜 주세요.
+  </div>
+</noscript>
+
+<!-- Inline icon shelf symbols -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="glyph-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+</svg>
+
+<script>
+/* =====================================================================
+   광고 로더 — window.AD_CONFIG 가 비어 있으면 아무것도 불러오지 않습니다.
+   ===================================================================== */
+(function initAds() {
+  const cfg = window.AD_CONFIG || {};
+  const adsense = cfg.adsense || {};
+  const adfit = cfg.adfit || {};
+  const client = String(adsense.client || "").trim();
+  const slots = adsense.slots || {};
+  const units = adfit.units || {};
+  const containers = Array.from(document.querySelectorAll("[data-ad-pos]"));
+  if (!containers.length) return;
+
+  const hasAnyUnit = Object.keys(units).some((k) => String(units[k] || "").trim());
+  if (!client && !hasAnyUnit) return; // 광고 미설정 — 광고 영역은 숨김 상태 유지
+
+  let adsenseLoaded = false;
+  let adfitLoaded = false;
+
+  function pickConfig(pos) {
+    const slot = String(slots[pos] || "").trim();
+    if (client && slot) return { type: "adsense", slot };
+    const unit = String(units[pos] || "").trim();
+    if (unit) return { type: "adfit", unit };
+    return null;
+  }
+
+  function loadAdsenseScript() {
+    if (adsenseLoaded) return;
+    adsenseLoaded = true;
+    const s = document.createElement("script");
+    s.async = true;
+    s.crossOrigin = "anonymous";
+    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(client);
+    document.head.appendChild(s);
+  }
+
+  function loadAdfitScript() {
+    if (adfitLoaded) return;
+    adfitLoaded = true;
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://t1.daumcdn.net/kas/static/ba.min.js";
+    document.head.appendChild(s);
+  }
+
+  function renderAd(container) {
+    if (container.dataset.adReady) return;
+    const picked = pickConfig(container.dataset.adPos);
+    if (!picked) return; // 해당 위치는 비어 있으면 그대로 숨김
+    container.dataset.adReady = "1";
+    container.classList.add("ad-on");
+
+    if (picked.type === "adsense") {
+      loadAdsenseScript();
+      const ins = document.createElement("ins");
+      ins.className = "adsbygoogle";
+      ins.style.display = "block";
+      ins.dataset.adClient = client;
+      ins.dataset.adSlot = picked.slot;
+      ins.dataset.adFormat = "auto";
+      ins.dataset.fullWidthResponsive = "true";
+      container.appendChild(ins);
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    } else {
+      loadAdfitScript();
+      const ins = document.createElement("ins");
+      ins.className = "kakao_ad_area";
+      ins.style.display = "none";
+      ins.dataset.adUnit = picked.unit;
+      ins.dataset.adWidth = "320";
+      ins.dataset.adHeight = "100";
+      container.appendChild(ins);
+    }
+  }
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          io.unobserve(entry.target);
+          renderAd(entry.target);
+        }
+      });
+    }, { rootMargin: "240px 0px" });
+    containers.forEach((el) => io.observe(el));
+  } else {
+    containers.forEach(renderAd);
+  }
+})();
+
+/* =====================================================================
+   블로그 레이더 앱 본체
+   ===================================================================== */
+(function () {
+  const FAV_PREFIX = "fav_blog_";
+  const COMMERCIAL_WORDS = ["무료", "최저가", "공짜", "100%", "보장", "수익", "상담", "문의", "전화", "클릭", "지금 바로", "마감 임박", "특가", "이벤트", "대박", "무조건"];
+  const SPECIAL_RE = /[^\w\sㄱ-ㅎㅏ-ㅣ가-힣]/g;
+  const GUIDE_IDS = ["guide-1", "guide-2", "guide-3", "guide-4", "guide-5", "guide-6", "guide-7", "guide-8", "guide-9", "guide-10", "guide-11"];
+
+  /* 등급 로드맵 (10단계 · 참고용 추정) — api/index.py 의 GRADE_TIERS 와 같은 이름·점수 구간 사용 */
+  const TIER_LADDER = [
+    { step: 1, name: "입문", min: 0, pct: "보완 필요",
+      visitors: "일 방문자 50명 미만", postsMin: 0, recentMin: 0, focusMin: 0,
+      postsText: "10편 미만", recentText: "2편 이하", focusText: "30% 미만",
+      engage: "이웃·댓글 활동 시작 전",
+      summary: "블로그를 막 시작한 단계예요. 글의 주제와 기본 구성을 잡아 가는 시기입니다." },
+    { step: 2, name: "일반", min: 24, pct: "성장기",
+      visitors: "일 방문자 50~150명", postsMin: 10, recentMin: 4, focusMin: 30,
+      postsText: "10~30편", recentText: "4편 이상", focusText: "30% 이상",
+      engage: "이웃·댓글 활동 시작",
+      summary: "기본기는 갖췄어요. 주제를 좁히고 발행 리듬을 만들면 다음 단계가 보입니다." },
+    { step: 3, name: "준최적 1", min: 36, pct: "평균 진입",
+      visitors: "일 방문자 150~300명", postsMin: 30, recentMin: 6, focusMin: 40,
+      postsText: "30~50편", recentText: "6편 이상", focusText: "40% 이상",
+      engage: "댓글·공감에 꾸준히 참여",
+      summary: "검색 유입이 생기기 시작하는 단계예요. 주제 집중도와 소통을 함께 챙겨 보세요." },
+    { step: 4, name: "준최적 2", min: 44, pct: "평균권",
+      visitors: "일 방문자 300~500명", postsMin: 50, recentMin: 8, focusMin: 50,
+      postsText: "50~80편", recentText: "8편 이상", focusText: "50% 이상",
+      engage: "평균 체류 1분 안팎",
+      summary: "평균권에 들어섰어요. 발행 리듬을 유지하면서 이웃과의 대화를 늘려 보세요." },
+    { step: 5, name: "준최적 3", min: 52, pct: "상위 40%권 추정",
+      visitors: "일 방문자 500~800명", postsMin: 80, recentMin: 10, focusMin: 60,
+      postsText: "80~120편", recentText: "10편 이상", focusText: "60% 이상",
+      engage: "이웃 100명+ · 답글 활발",
+      summary: "주제가 또렷해지는 단계예요. 핵심 카테고리 한 축을 60% 이상으로 유지해 보세요." },
+    { step: 6, name: "준최적 4", min: 60, pct: "상위 30%권 추정",
+      visitors: "일 방문자 800~1,200명", postsMin: 120, recentMin: 12, focusMin: 65,
+      postsText: "120~180편", recentText: "12편 이상", focusText: "65% 이상",
+      engage: "평균 체류 1분 30초+",
+      summary: "검색 유입이 안정되는 구간이에요. 체류시간과 재방문을 함께 챙길 때입니다." },
+    { step: 7, name: "준최적 5", min: 68, pct: "상위 20%권 추정",
+      visitors: "일 방문자 1,200~2,000명", postsMin: 180, recentMin: 15, focusMin: 70,
+      postsText: "180~250편", recentText: "15편 이상", focusText: "70% 이상",
+      engage: "댓글 소통 주 20건+",
+      summary: "주제 전문 블로그로 자리 잡는 단계예요. 소통과 발행 리듬을 꾸준히 지켜 보세요." },
+    { step: 8, name: "최적 1", min: 76, pct: "상위 10%권 추정",
+      visitors: "일 방문자 2,000~3,000명", postsMin: 250, recentMin: 15, focusMin: 75,
+      postsText: "250편 이상", recentText: "15편 이상", focusText: "75% 이상",
+      engage: "평균 체류 2분+",
+      summary: "상위권 진입이에요. 대표 키워드를 넓히면서 기존 글 품질도 함께 다듬어 보세요." },
+    { step: 9, name: "최적 2", min: 84, pct: "상위 5%권 추정",
+      visitors: "일 방문자 3,000~5,000명", postsMin: 400, recentMin: 18, focusMin: 80,
+      postsText: "400편 이상", recentText: "18편 이상", focusText: "80% 이상",
+      engage: "재방문 독자 비중 높음",
+      summary: "검색과 이웃 유입이 함께 탄탄한 구간이에요. 시리즈 글로 체류시간을 더 키워 보세요." },
+    { step: 10, name: "최적 3+", min: 92, pct: "최상위권 추정",
+      visitors: "일 방문자 5,000명 이상", postsMin: 600, recentMin: 20, focusMin: 85,
+      postsText: "600편 이상", recentText: "20편 이상", focusText: "85% 이상",
+      engage: "평균 체류 2분 30초+ · 검색 유입 꾸준",
+      summary: "이 주제의 대표 채널. 꾸준한 발행과 높은 체류·재방문을 유지하는 최고 단계입니다." },
+  ];
+
+  /* 일일 성장 미션 7가지 */
+  const DAILY_MISSIONS = [
+    { id: "post", title: "포스팅 발행", target: "1편 이상", detail: "공백 제외 2,000자+, 이미지 5장+, 제목 특수기호 0개", why: "꾸준한 새 글이 블로그 활동성과 주제 신호를 쌓습니다." },
+    { id: "like", title: "같은 주제 이웃 글 공감(좋아요)", target: "15~20개", detail: "정독 후 누르기", why: "같은 관심사 이웃과의 연결을 넓혀 줍니다." },
+    { id: "comment", title: "진정성 있는 댓글", target: "10~15개", detail: "2줄 이상 공감·질문·경험담", why: "대화가 이어지면 상대 블로거가 내 블로그로 다시 찾아옵니다." },
+    { id: "reply", title: "내 글 댓글 답글 달기", target: "100%", detail: "질문형으로 재방문 유도", why: "답글 알림이 재방문과 체류시간을 부릅니다." },
+    { id: "neighbor", title: "같은 분야 이웃·서로이웃 소통", target: "5~10명", detail: "무리한 도배 금지", why: "같은 주제 이웃과의 꾸준한 소통이 주제 전문성 신호를 보강합니다." },
+    { id: "check", title: "최근 발행 글 노출 점검", target: "1회", detail: "노출중 · 색인대기 · 미노출 확인", why: "상태를 바로 알면 제목·본문을 고칠 타이밍을 놓치지 않습니다." },
+    { id: "improve", title: "이전 글 내부링크·품질 보강", target: "1편", detail: "오타·마크다운 기호·최신 정보 점검", why: "오래된 글도 다듬으면 검색 흐름과 체류시간이 살아납니다." },
+  ];
+  const MISSION_KEY = "blog_radar_daily_mission_v1";
+
+
+  let currentBlog = null;
+  let currentPosts = [];
+  let currentPage = 1;
+  let totalPages = 1;
+  let totalCount = 0;
+  let indexResults = {};
+  let currentFilter = "all";
+  let selectedPost = null;
+  let checking = false;
+  let tierState = null;
+
+  const $ = (id) => document.getElementById(id);
+
+  function esc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  /* ---------- 즐겨찾기 ---------- */
+  function getFavorites() {
+    const out = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(FAV_PREFIX) && localStorage.getItem(k)) {
+        out.push(k.slice(FAV_PREFIX.length));
+      }
+    }
+    return out;
+  }
+
+  function renderFavChips() {
+    const row = $("recentChips");
+    const ids = getFavorites();
+    if (!ids.length) {
+      row.innerHTML = "";
+      return;
+    }
+    const curId = currentBlog ? currentBlog.blog_id : "";
+    row.innerHTML = ids.map((id) =>
+      `<button type="button" class="chip ${id === curId ? "active" : ""}" data-fav="${esc(id)}">${esc(id)}</button>`
+    ).join("");
+    row.querySelectorAll("[data-fav]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("blogInput").value = btn.dataset.fav;
+        fetchBlog(btn.dataset.fav, false);
+      });
+    });
+  }
+
+  /* ---------- 상태 표시 ---------- */
+  function showHeroError(msg) {
+    const el = $("heroError");
+    el.textContent = msg || "";
+    el.classList.toggle("hidden", !msg);
+  }
+
+  function renderHero() {
+    if (!currentBlog) return;
+    $("heroName").textContent = currentBlog.blog_title || currentBlog.blog_id;
+    $("heroMeta").textContent = `${currentBlog.blog_id} · 총 ${totalCount.toLocaleString()}개 포스팅`;
+
+    tierState = computeTierState();
+
+    $("heroGrade").textContent = tierState.grade;
+    $("heroScore").innerHTML = `${tierState.score}<small>/100</small>`;
+    $("heroPercentile").textContent = tierState.pct;
+    $("statCrank").textContent = `${currentBlog.c_rank_score || 0}점`;
+    $("stat30d").textContent = `${currentBlog.recent_30d || 0}건`;
+    $("statFocus").textContent = `${currentBlog.top_cat_pct || 0}%`;
+    $("statTotal").textContent = `${totalCount.toLocaleString()}개`;
+    renderTierUI();
+  }
+
+  /* ---------- 등급 로드맵 (참고용 추정 · 10단계) ---------- */
+  function tierStepFromScore(score) {
+    const s = Math.max(0, Math.min(100, Math.round(Number(score) || 0)));
+    let step = 1;
+    TIER_LADDER.forEach((t) => { if (s >= t.min && t.step > step) step = t.step; });
+    return step;
+  }
+
+  function computeTierState() {
+    if (!currentBlog) return null;
+    const checked = Object.values(indexResults);
+    const onCnt = checked.filter((r) => r.status === "노출중").length;
+    const waitCnt = checked.filter((r) => r.status === "색인대기").length;
+    const denom = Math.max(0, checked.length - waitCnt);
+    let score = Number(currentBlog.overall_score) || 0;
+    let pct = currentBlog.percentile || "참고용 추정치";
+    if (denom > 0) {
+      const rate = Math.round((onCnt * 100) / denom);
+      score = Math.min(100, Math.round((currentBlog.c_rank_score || 0) * 0.55 + rate * 0.45));
+      pct = `검사 글 노출률 ${rate}% (${onCnt}/${denom})`;
+    }
+    const step = tierStepFromScore(score);
+    const tier = TIER_LADDER[step - 1];
+    return { score, pct, step, tier, grade: `${tier.name} 추정` };
+  }
+
+  function ladderSegsHtml(step) {
+    return TIER_LADDER.map((t) => {
+      const cls = step && t.step < step ? "reached" : step && t.step === step ? "current" : "";
+      return `<div class="ladder-seg ${cls}"><div class="ladder-bar"><i></i></div><span class="ladder-name">${esc(t.name)}</span></div>`;
+    }).join("");
+  }
+
+  function renderHeroLadder(st) {
+    const track = $("heroTierTrack");
+    if (!track) return;
+    const step = st ? st.step : 0;
+    track.innerHTML = TIER_LADDER.map((t) => {
+      const cls = step && t.step < step ? "reached" : step && t.step === step ? "current" : "";
+      return `<div class="hero-tier-seg ${cls}"><span class="n">${t.step}단계</span><span>${esc(t.name)}</span></div>`;
+    }).join("");
+    $("heroTierPos").textContent = st ? `${st.step} / 10단계` : "-";
+    $("heroTierName").textContent = st ? `현재 위치 · ${st.tier.name} (추정)` : "-";
+  }
+
+  function renderIndexMiniLadder(st) {
+    const card = $("indexTierCard");
+    const body = $("indexTierBody");
+    if (!card || !body) return;
+    if (!st) {
+      card.classList.add("hidden");
+      body.innerHTML = "";
+      return;
+    }
+    card.classList.remove("hidden");
+    const next = TIER_LADDER[st.step] || null;
+    const nextLine = next
+      ? `다음 단계 <b>${esc(next.name)}</b> 까지 · ${esc(next.visitors)} · 포스팅 ${esc(next.postsText)} · 최근 30일 ${esc(next.recentText)} · 주제 집중도 ${esc(next.focusText)}`
+      : "지금 로드맵의 최고 단계(최적 3+)예요. 현재 리듬을 유지해 보세요.";
+    body.innerHTML = `
+      <div class="mini-ladder-top">
+        <div class="ladder-pos">현재 위치 <b>${st.step} / 10단계 · ${esc(st.tier.name)}</b> <span class="ladder-sub">${esc(st.tier.pct)}</span></div>
+        <div class="mini-ladder-next">${nextLine}</div>
+      </div>
+      <div class="ladder-scroll"><div class="ladder-track">${ladderSegsHtml(st.step)}</div></div>
+    `;
+  }
+
+  function renderNextTier(st) {
+    const box = $("growthNextTier");
+    if (!box) return;
+    if (!st) {
+      box.innerHTML = `<div class="next-tier"><div class="next-tier-head"><b>다음 단계까지 필요한 기준</b></div><p class="card-note">블로그를 조회하면 현재 단계에서 다음 단계로 가기 위해 챙겨야 할 기준이 이곳에 표시됩니다.</p></div>`;
+      return;
+    }
+    const next = TIER_LADDER[st.step] || null;
+    if (!next) {
+      box.innerHTML = `
+        <div class="next-tier">
+          <div class="next-tier-head"><span class="badge b-on">최고 단계</span><b>최적 3+</b></div>
+          <p class="card-note">지금 로드맵의 최고 단계에 있어요. 주제 집중도와 발행 리듬을 유지하면서 체류시간·재방문·소통을 꾸준히 지켜 보세요.</p>
+        </div>`;
+      return;
+    }
+    const total = Number(totalCount) || 0;
+    const recent = Number(currentBlog.recent_30d) || 0;
+    const focus = Number(currentBlog.top_cat_pct) || 0;
+    const rows = [
+      { label: "일 방문자", target: next.visitors, now: "블로그 통계에서 직접 확인", state: "check" },
+      { label: "누적 포스팅", target: `${next.postsMin}편 이상`, now: `현재 ${total.toLocaleString()}편`, state: total >= next.postsMin ? "ok" : "need" },
+      { label: "최근 30일 발행", target: `${next.recentMin}편 이상`, now: `현재 ${recent}편`, state: recent >= next.recentMin ? "ok" : "need" },
+      { label: "주제 집중도", target: `${next.focusMin}% 이상`, now: `현재 ${focus}%`, state: focus >= next.focusMin ? "ok" : "need" },
+      { label: "소통·체류 지표", target: next.engage, now: "댓글·답글·이웃 활동으로 직접 쌓기", state: "check" },
+    ];
+    const stateText = { ok: "충족", need: "보완 필요", check: "직접 확인" };
+    const stateCls = { ok: "nc-ok", need: "nc-need", check: "nc-check" };
+    box.innerHTML = `
+      <div class="next-tier">
+        <div class="next-tier-head"><span class="badge b-wait">다음 단계</span><b>${esc(next.name)}</b><span class="tier-pct">${esc(next.pct)}</span></div>
+        <div class="next-tier-list">
+          ${rows.map((r) => `
+            <div class="next-crit">
+              <div class="nc-left"><span class="nc-label">${esc(r.label)}</span><span class="nc-now">기준 ${esc(r.target)} · ${esc(r.now)}</span></div>
+              <span class="nc-state ${stateCls[r.state]}">${stateText[r.state]}</span>
+            </div>`).join("")}
+        </div>
+        <p class="card-note">‘충족’은 공개 글 목록 기준으로 확인된 항목이고, 일 방문자와 소통·체류 지표는 공개 정보로 알 수 없어 블로그 통계에서 직접 확인해야 해요.</p>
+      </div>`;
+  }
+
+  function renderTopTierPreview(st) {
+    const box = $("growthTopTier");
+    if (!box) return;
+    const top = TIER_LADDER[TIER_LADDER.length - 1];
+    const atTop = st && st.step === top.step;
+    box.innerHTML = `
+      <div class="tt-head"><span class="badge b-on">최고 등급 미리보기</span><b>최적 3+</b><span class="tier-pct">${esc(top.pct)}</span></div>
+      <p class="card-note">${atTop ? "지금 이 단계에 있어요. 아래 기준을 유지하며 대표 채널을 지켜 보세요." : "어디까지 올라갈 수 있는지 한눈에 보고, 장기 목표로 삼아 보세요."}</p>
+      <ul>
+        <li>${esc(top.visitors)}</li>
+        <li>누적 포스팅 ${esc(top.postsText)} · 최근 30일 ${esc(top.recentText)}</li>
+        <li>주제 집중도 ${esc(top.focusText)}</li>
+        <li>${esc(top.engage)}</li>
+      </ul>
+      <p class="card-note">${esc(top.summary)}</p>`;
+  }
+
+  function renderGrowthRoadmap(st) {
+    const list = $("growthTierList");
+    if (!list) return;
+    const step = st ? st.step : 0;
+
+    $("growthLadderTrack").innerHTML = ladderSegsHtml(step);
+    $("growthTierPos").textContent = st
+      ? `현재 내 위치: ${st.step} / 10단계 · ${st.tier.name} (추정)`
+      : "블로그를 조회하면 현재 위치가 표시됩니다.";
+    $("growthTierSub").textContent = st
+      ? `참고 구간 ${st.tier.pct} · 추정 지수 ${st.score} / 100`
+      : "입문 → 최적 3+ · 10단계";
+
+    list.innerHTML = TIER_LADDER.map((t) => {
+      const isCurrent = step === t.step;
+      const cls = isCurrent ? "current" : step && t.step < step ? "reached" : "";
+      return `
+        <div class="tier-item ${cls}">
+          <div class="tier-num">${t.step}</div>
+          <div class="tier-main">
+            <div class="tier-head">
+              <span class="tier-name">${esc(t.name)}</span>
+              <span class="tier-pct">${esc(t.pct)}</span>
+              ${isCurrent ? `<span class="badge tier-now">현재 위치</span>` : ""}
+            </div>
+            <div class="tier-crit">
+              <span>${esc(t.visitors)}</span>
+              <span>포스팅 ${esc(t.postsText)}</span>
+              <span>최근 30일 ${esc(t.recentText)}</span>
+              <span>주제 집중도 ${esc(t.focusText)}</span>
+              <span>소통·체류: ${esc(t.engage)}</span>
+            </div>
+            <p class="tier-summary">${esc(t.summary)}</p>
+          </div>
+        </div>`;
+    }).join("");
+
+    renderNextTier(st);
+    renderTopTierPreview(st);
+  }
+
+  function renderTierUI() {
+    renderHeroLadder(tierState);
+    renderIndexMiniLadder(tierState);
+    renderGrowthRoadmap(tierState);
+  }
+
+  /* ---------- 일일 성장 미션 (localStorage · 한국 시간 날짜 기준) ---------- */
+  function kstDateStr(offsetDays) {
+    const now = new Date();
+    const kst = new Date(now.getTime() + 9 * 3600 * 1000);
+    kst.setUTCDate(kst.getUTCDate() + (offsetDays || 0));
+    return `${kst.getUTCFullYear()}-${String(kst.getUTCMonth() + 1).padStart(2, "0")}-${String(kst.getUTCDate()).padStart(2, "0")}`;
+  }
+
+  function loadMissionState() {
+    const today = kstDateStr(0);
+    let st = null;
+    try { st = JSON.parse(localStorage.getItem(MISSION_KEY) || "null"); } catch (e) { st = null; }
+    if (!st || typeof st !== "object") st = {};
+    const valid = new Set(DAILY_MISSIONS.map((m) => m.id));
+    if (st.date !== today) { st.date = today; st.done = []; }
+    if (!Array.isArray(st.done)) st.done = [];
+    st.done = st.done.filter((id) => valid.has(id));
+    st.streak = Number(st.streak) || 0;
+    st.lastComplete = typeof st.lastComplete === "string" ? st.lastComplete : "";
+    return st;
+  }
+
+  function saveMissionState(st) {
+    try { localStorage.setItem(MISSION_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  function toggleMission(id, checked) {
+    const st = loadMissionState();
+    const done = new Set(st.done);
+    if (checked) done.add(id); else done.delete(id);
+    st.done = DAILY_MISSIONS.filter((m) => done.has(m.id)).map((m) => m.id);
+    const all = st.done.length === DAILY_MISSIONS.length;
+    if (all && st.lastComplete !== st.date) {
+      st.prev = { streak: st.streak, lastComplete: st.lastComplete };
+      st.streak = st.lastComplete === kstDateStr(-1) ? st.streak + 1 : 1;
+      st.lastComplete = st.date;
+    } else if (!all && st.lastComplete === st.date) {
+      const prev = st.prev || { streak: 0, lastComplete: "" };
+      st.streak = Number(prev.streak) || 0;
+      st.lastComplete = prev.lastComplete || "";
+      st.prev = null;
+    }
+    saveMissionState(st);
+    renderMissions();
+  }
+
+  function renderMissions() {
+    const list = $("missionList");
+    if (!list) return;
+    const st = loadMissionState();
+    const doneSet = new Set(st.done);
+    list.innerHTML = DAILY_MISSIONS.map((m) => {
+      const on = doneSet.has(m.id);
+      return `
+        <label class="mission-item ${on ? "done" : ""}">
+          <input type="checkbox" data-mission="${m.id}" ${on ? "checked" : ""}>
+          <span class="mission-box" aria-hidden="true">✓</span>
+          <span class="mission-text">
+            <span class="mission-title-row"><b class="mission-title">${esc(m.title)}</b><span class="mission-target">${esc(m.target)}</span></span>
+            <span class="mission-detail">${esc(m.detail)}</span>
+            <span class="mission-why">${esc(m.why)}</span>
+          </span>
+        </label>`;
+    }).join("");
+    list.querySelectorAll("input[data-mission]").forEach((el) => {
+      el.addEventListener("change", () => toggleMission(el.dataset.mission, el.checked));
+    });
+
+    const n = st.done.length;
+    const total = DAILY_MISSIONS.length;
+    $("missionCount").textContent = `완료 ${n} / ${total}`;
+    $("missionBar").style.width = `${Math.round((n * 100) / total)}%`;
+    $("missionDate").textContent = `${st.date.replace(/-/g, ".")} (한국 시간 기준)`;
+
+    const today = st.date;
+    const yesterday = kstDateStr(-1);
+    const streakEl = $("missionStreak");
+    if (st.lastComplete === today) {
+      streakEl.textContent = `연속 달성 ${st.streak}일`;
+    } else if (st.lastComplete === yesterday) {
+      streakEl.textContent = `연속 달성 ${st.streak}일 · 오늘 모두 채우면 ${st.streak + 1}일`;
+    } else {
+      streakEl.textContent = "연속 달성 0일";
+    }
+
+    const doneBox = $("missionDone");
+    if (n === total) {
+      doneBox.classList.remove("hidden");
+      const shownStreak = st.lastComplete === today ? st.streak : 0;
+      $("missionDoneText").textContent = `오늘의 미션 7 / 7 달성! 연속 달성 ${shownStreak}일째예요. 내일도 이어 가 보세요.`;
+    } else {
+      doneBox.classList.add("hidden");
+    }
+  }
+
+  function renderOverview() {
+    if (!currentBlog) return;
+    const cats = currentBlog.categories || [];
+    $("catList").innerHTML = cats.length ? cats.map((c) => `
+      <div class="cat-row">
+        <div class="cat-top"><span>${esc(c.name)}</span><span>${c.count}건 · ${c.pct}%</span></div>
+        <div class="progress-wrap"><div class="progress-bar" style="width:${c.pct}%"></div></div>
+      </div>
+    `).join("") : `<div class="empty">카테고리 정보가 없어요.</div>`;
+
+    const kws = currentBlog.top_keywords || [];
+    $("blogTopKeywords").innerHTML = kws.length
+      ? kws.map((k) => `<div class="kw-pill"><b>${esc(k.word)}</b><span>${k.count}회</span></div>`).join("")
+      : `<span class="card-note">반복 키워드 없음</span>`;
+
+    const sp = currentBlog.title_special_count || 0;
+    $("titleSpecialSummary").textContent = sp > 0
+      ? `최근 ${currentBlog.total_rss}개 중 ${sp}개 제목에 특수기호가 포함되어 있어요. 한글·숫자·띄어쓰기만 쓰면 노출 안정성이 높아져요.`
+      : `최근 ${currentBlog.total_rss}개 제목 모두 특수기호 없이 깔끔해요.`;
+  }
+
+  function badgeHtml(res, post) {
+    if (res) {
+      if (res.status === "노출중") return `<span class="badge b-on">노출중${res.rank ? ` · ${res.rank}위` : ""}</span>`;
+      if (res.status === "색인대기") return `<span class="badge b-wait">색인대기</span>`;
+      return `<span class="badge b-off">미노출</span>`;
+    }
+    if (post.is_fresh) return `<span class="badge b-wait">색인대기</span>`;
+    if (!post.search_yn) return `<span class="badge b-off">미노출</span>`;
+    return `<span class="badge b-idle">검사 전</span>`;
+  }
+
+  /* ---------- 페이지네이션 ---------- */
+  function renderPager() {
+    const pager = $("pager");
+    if (!currentBlog || totalPages <= 1) {
+      pager.innerHTML = "";
+      return;
+    }
+    const btns = [];
+    btns.push(`<button type="button" data-page="${currentPage - 1}" ${currentPage <= 1 ? "disabled" : ""}>이전</button>`);
+    let start = Math.max(1, currentPage - 2);
+    let end = Math.min(totalPages, start + 4);
+    start = Math.max(1, end - 4);
+    if (start > 1) {
+      btns.push(`<button type="button" data-page="1">1</button>`);
+      if (start > 2) btns.push(`<span style="color:var(--quiet);padding:0 4px">…</span>`);
+    }
+    for (let p = start; p <= end; p++) {
+      btns.push(`<button type="button" class="${p === currentPage ? "active" : ""}" data-page="${p}">${p}</button>`);
+    }
+    if (end < totalPages) {
+      if (end < totalPages - 1) btns.push(`<span style="color:var(--quiet);padding:0 4px">…</span>`);
+      btns.push(`<button type="button" data-page="${totalPages}">${totalPages}</button>`);
+    }
+    btns.push(`<button type="button" data-page="${currentPage + 1}" ${currentPage >= totalPages ? "disabled" : ""}>다음</button>`);
+    pager.innerHTML = btns.join("");
+    pager.querySelectorAll("button[data-page]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = parseInt(btn.dataset.page, 10);
+        if (p >= 1 && p <= totalPages && p !== currentPage) {
+          loadPage(p);
+        }
+      });
+    });
+  }
+
+  function renderPosts() {
+    let onCnt = 0, waitCnt = 0, offCnt = 0;
+    Object.values(indexResults).forEach((r) => {
+      if (r.status === "노출중") onCnt++;
+      else if (r.status === "색인대기") waitCnt++;
+      else if (r.status === "미노출") offCnt++;
+    });
+    $("cntOn").textContent = onCnt;
+    $("cntWait").textContent = waitCnt;
+    $("cntOff").textContent = offCnt;
+
+    $("pageStatusLabel").textContent = `${currentPage} / ${totalPages}페이지 · 총 ${totalCount.toLocaleString()}개`;
+
+    const filtered = currentPosts.filter((p) => {
+      const r = indexResults[p.log_no];
+      if (currentFilter === "all") return true;
+      if (currentFilter === "special") return (p.title_specials || []).length > 0;
+      if (currentFilter === "색인대기") return (r && r.status === "색인대기") || (!r && p.is_fresh);
+      if (currentFilter === "미노출") return (r && r.status === "미노출") || (!r && !p.search_yn);
+      return r && r.status === currentFilter;
+    });
+
+    if (!filtered.length) {
+      $("postList").innerHTML = `<div class="empty">이 페이지에 해당 조건의 글이 없어요.</div>`;
+    } else {
+      $("postList").innerHTML = filtered.map((p) => {
+        const r = indexResults[p.log_no];
+        const spWarn = (p.title_specials || []).length
+          ? `<span style="color:var(--amber)">기호 ${esc(p.title_specials.join(""))}</span>` : "";
+        const searchOff = !p.search_yn ? `<span style="color:var(--red)">검색비허용</span>` : "";
+        const note = r && r.note ? `<span>· ${esc(r.note)}</span>` : "";
+        return `
+          <div class="post-row" role="button" tabindex="0" data-logno="${esc(p.log_no)}">
+            <div class="post-row-top">
+              <p class="post-title">${esc(p.title)}</p>
+              ${badgeHtml(r, p)}
+            </div>
+            <div class="post-meta">
+              <span>${esc(p.short_date)}</span>
+              <span>${p.title_len}자</span>
+              ${searchOff}
+              ${spWarn}
+              ${note}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      $("postList").querySelectorAll(".post-row").forEach((el) => {
+        const openPost = () => {
+          const lg = el.dataset.logno;
+          const post = currentPosts.find((x) => x.log_no === lg);
+          if (post) {
+            selectedPost = post;
+            switchTab("post");
+            analyzePost(post.log_no, "");
+          }
+        };
+        el.addEventListener("click", openPost);
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openPost();
+          }
+        });
+      });
+    }
+    renderPager();
+  }
+
+  /* ---------- 탭 ---------- */
+  function switchTab(name) {
+    document.querySelectorAll(".tab").forEach((t) => {
+      const on = t.dataset.tab === name;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("hidden", p.id !== `tab-${name}`));
+    if (name === "growth") {
+      renderTierUI();
+      renderMissions();
+    }
+  }
+
+  /* ---------- 가이드 칼럼 라우팅 (#guide-1 ~ #guide-10) ---------- */
+  function showGuideView(articleId) {
+    const listView = $("guideListView");
+    if (!listView) return;
+    const openArticle = GUIDE_IDS.includes(articleId);
+    listView.classList.toggle("hidden", openArticle);
+    GUIDE_IDS.forEach((gid) => {
+      const el = $(gid);
+      if (el) el.classList.toggle("hidden", !(openArticle && gid === articleId));
+    });
+  }
+
+  function syncGuideFromHash() {
+    const h = (location.hash || "").replace(/^#/, "");
+    if (GUIDE_IDS.includes(h)) {
+      switchTab("guide");
+      showGuideView(h);
+      const tabs = document.querySelector(".tabs");
+      if (tabs && tabs.scrollIntoView) tabs.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (h === "guide") {
+      showGuideView("");
+    }
+  }
+
+  /* ---------- API 호출 ---------- */
+  async function fetchBlog(rawId, force) {
+    const id = (rawId || "").trim();
+    if (!id) {
+      showHeroError("블로그 아이디 또는 주소를 입력해 주세요.");
+      $("blogInput").focus();
+      return;
+    }
+    if (checking) return;
+    $("loadBtn").disabled = true;
+    $("loadBtnLabel").textContent = "조회 중";
+    showHeroError("");
+    try {
+      const resp = await fetch(`/api/blog?id=${encodeURIComponent(id)}${force ? "&force=1" : ""}`);
+      const json = await resp.json().catch(() => ({ ok: false, error: "응답을 읽을 수 없어요. 잠시 후 다시 시도해 주세요." }));
+      if (!json.ok) {
+        showHeroError(json.error || "블로그를 조회하지 못했어요. 아이디를 확인해 주세요.");
+        return;
+      }
+      currentBlog = json.data;
+      currentPosts = currentBlog.posts || [];
+      currentPage = currentBlog.page || 1;
+      totalPages = currentBlog.total_pages || 1;
+      totalCount = currentBlog.total_count || currentPosts.length;
+      indexResults = {};
+      $("progressCard").classList.add("hidden");
+      $("blogInput").value = currentBlog.blog_id;
+      $("heroEmpty").classList.add("hidden");
+      $("heroData").classList.remove("hidden");
+      renderFavChips();
+      renderHero();
+      renderOverview();
+      renderPosts();
+      try {
+        history.replaceState(null, "", "?id=" + encodeURIComponent(currentBlog.blog_id) + (location.hash || ""));
+      } catch (e) {}
+    } catch (e) {
+      showHeroError("네트워크 연결을 확인한 뒤 잠시 후 다시 시도해 주세요.");
+    } finally {
+      $("loadBtn").disabled = false;
+      $("loadBtnLabel").textContent = "조회";
+    }
+  }
+
+  async function loadPage(page) {
+    if (!currentBlog || checking) return;
+    $("postList").innerHTML = `<div class="empty">${page}페이지 글 20개를 불러오는 중...</div>`;
+    try {
+      const resp = await fetch(`/api/posts?id=${encodeURIComponent(currentBlog.blog_id)}&page=${page}`);
+      const json = await resp.json();
+      if (!json.ok) {
+        $("postList").innerHTML = `<div class="empty">${esc(json.error || "불러오기 실패")}</div>`;
+        return;
+      }
+      currentPosts = json.data.posts || [];
+      currentPage = json.data.page || page;
+      totalPages = json.data.total_pages || totalPages;
+      totalCount = json.data.total_count || totalCount;
+      renderPosts();
+      $("postList").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) {
+      $("postList").innerHTML = `<div class="empty">페이지 이동 중 오류가 발생했어요.</div>`;
+    }
+  }
+
+  async function checkCurrentPage() {
+    if (!currentBlog || !currentPosts.length || checking) return;
+    checking = true;
+    const targets = currentPosts.slice(0, 20);
+    $("checkPageBtn").disabled = true;
+    $("progressCard").classList.remove("hidden");
+    $("progressBar").style.width = "0%";
+    $("progressPct").textContent = "0%";
+    let done = 0;
+
+    for (let i = 0; i < targets.length; i += 5) {
+      const chunk = targets.slice(i, i + 5).map((p) => ({
+        log_no: p.log_no,
+        title: p.title,
+        is_fresh: p.is_fresh,
+        search_yn: p.search_yn,
+      }));
+      $("progressText").textContent = `${currentPage}페이지 노출 확인 중... (${done}/${targets.length})`;
+      try {
+        const resp = await fetch("/api/check-index", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ blog_id: currentBlog.blog_id, items: chunk }),
+        });
+        const json = await resp.json();
+        if (json.ok && json.results) {
+          Object.assign(indexResults, json.results);
+        }
+      } catch (e) {
+        // 다음 묶음 계속 진행
+      }
+      done = Math.min(targets.length, i + chunk.length);
+      const pct = Math.round((done * 100) / targets.length);
+      $("progressBar").style.width = `${pct}%`;
+      $("progressPct").textContent = `${pct}%`;
+      renderHero();
+      renderPosts();
+    }
+    $("progressText").textContent = `${currentPage}페이지 ${targets.length}개 검사 완료`;
+    checking = false;
+    $("checkPageBtn").disabled = false;
+  }
+
+  async function analyzePost(logNo, kw) {
+    if (!currentBlog) return;
+    const body = $("postAnalysisBody");
+    $("postNumberNote").textContent = `글 번호 ${logNo}`;
+    body.innerHTML = `<div class="empty">본문과 키워드·이미지·D.I.A.+ 지표를 분석하고 있어요...</div>`;
+    try {
+      const resp = await fetch(`/api/post?blog_id=${encodeURIComponent(currentBlog.blog_id)}&log_no=${encodeURIComponent(logNo)}&kw=${encodeURIComponent(kw || "")}`);
+      const json = await resp.json();
+      if (!json.ok) {
+        body.innerHTML = `<div class="chk-item bad">${esc(json.error || "분석 실패")}</div>`;
+        return;
+      }
+      const d = json.data;
+      $("kwInput").value = d.target_kw || "";
+
+      const issueHtml = d.issues.map((m) => `<div class="chk-item warn"><b>수정</b><span>${esc(m)}</span></div>`).join("");
+      const passHtml = d.passed.map((m) => `<div class="chk-item ok"><b>통과</b><span>${esc(m)}</span></div>`).join("");
+      const kwHtml = (d.top_words || []).map((w) => `<div class="kw-pill"><b>${esc(w.word)}</b><span>${w.count}</span></div>`).join("");
+      const ltHtml = (d.top_longtail || []).map((w) => `<div class="kw-pill"><b>${esc(w.phrase)}</b><span>${w.count}</span></div>`).join("");
+      const mdHtml = (d.md_leaks || []).map((m) => `<div class="kw-pill"><b>${esc(m.label)}</b><span>${m.count}건</span></div>`).join("");
+
+      body.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div>
+            <div style="font-size:16px;font-weight:700;line-height:1.4">${esc(d.title)}</div>
+            <div style="margin-top:4px;font-size:13px;color:var(--quiet)">추정 등급 ${esc(d.grade)} · 핵심 키워드 ‘${esc(d.target_kw || "-")}’ 본문 ${d.kw_count}회 (${d.kw_density}%)</div>
+          </div>
+          <div class="summary-strip-4">
+            <div class="stat-tile"><div class="lbl">SEO 점수</div><div class="val">${d.seo_score}</div></div>
+            <div class="stat-tile"><div class="lbl">D.I.A.+</div><div class="val">${d.dia_score}</div></div>
+            <div class="stat-tile"><div class="lbl">글자(공백제외)</div><div class="val">${d.chars_no_space.toLocaleString()}</div></div>
+            <div class="stat-tile"><div class="lbl">이미지 / 인용</div><div class="val">${d.img_count} / ${d.quote_count}</div></div>
+          </div>
+          <div>
+            <div style="font-size:14px;font-weight:700;margin-bottom:8px">개선 처방 (${d.issues.length}건)</div>
+            <div class="chk-list">${issueHtml || `<div class="chk-item ok">주요 감점 요소가 없어요.</div>`}</div>
+          </div>
+          <div>
+            <div style="font-size:14px;font-weight:700;margin-bottom:8px">통과 항목 (${d.passed.length}건)</div>
+            <div class="chk-list">${passHtml}</div>
+          </div>
+          <div>
+            <div style="font-size:14px;font-weight:700;margin-bottom:8px">본문 핵심 키워드 빈도</div>
+            <div class="kw-wrap">${kwHtml || `<span class="card-note">-</span>`}</div>
+          </div>
+          <div>
+            <div style="font-size:14px;font-weight:700;margin-bottom:8px">반복 롱테일 조합 (2어절)</div>
+            <div class="kw-wrap">${ltHtml || `<span class="card-note">2회 이상 반복 조합 없음</span>`}</div>
+          </div>
+          ${mdHtml ? `<div><div style="font-size:14px;font-weight:700;margin-bottom:8px">검출된 마크다운 기호</div><div class="kw-wrap">${mdHtml}</div></div>` : ""}
+        </div>
+      `;
+    } catch (e) {
+      body.innerHTML = `<div class="chk-item bad">본문 분석 중 오류가 발생했어요.</div>`;
+    }
+  }
+
+  /* ---------- 발행 전 검사 (브라우저 안에서만 계산) ---------- */
+  function runDraftCheck() {
+    const title = ($("draftTitle").value || "").trim();
+    const kws = ($("draftKw").value || "").split(",").map((s) => s.trim()).filter(Boolean);
+    const body = $("draftBody").value || "";
+    const imgs = parseInt($("draftImgs").value || "0", 10) || 0;
+    const noSpace = body.replace(/\s+/g, "").length;
+    const items = [];
+    let score = 0;
+
+    if (!title && !body) {
+      $("draftResult").innerHTML = "";
+      return;
+    }
+
+    const specials = [...new Set(title.match(SPECIAL_RE) || [])];
+    if (specials.length === 0 && title.length > 0 && title.length <= 45) {
+      score += 20;
+      items.push(["ok", `제목 양호 (${title.length}자, 특수기호 0개)`]);
+    } else if (title.length > 0) {
+      score += specials.length === 0 ? 12 : 4;
+      const msgs = [];
+      if (specials.length) msgs.push(`특수기호 ${specials.join(" ")} 제거`);
+      if (title.length > 45) msgs.push(`${title.length}자 → 45자 이내`);
+      items.push(["warn", `제목 보완 필요: ${msgs.join(", ")}`]);
+    }
+
+    if (noSpace >= 2000) { score += 25; items.push(["ok", `분량 충분 (공백 제외 ${noSpace.toLocaleString()}자)`]); }
+    else if (noSpace >= 1200) { score += 15; items.push(["warn", `분량 ${noSpace.toLocaleString()}자 → 2,000자 이상 권장`]); }
+    else { score += 6; items.push(["bad", `분량 부족 (${noSpace.toLocaleString()}자 → 최소 1,500~2,000자)`]); }
+
+    if (imgs >= 5) { score += 20; items.push(["ok", `이미지 ${imgs}장 (권장 5장+ 충족)`]); }
+    else { score += imgs * 3; items.push(["warn", `이미지 ${imgs}장 → 5장 이상(썸네일+표 인포그래픽) 권장`]); }
+
+    const mdHits = [];
+    if (/\|[\s:\-]{2,}\|/.test(body)) mdHits.push("표 구분선 |---|");
+    if (/\*\*[^*\n]{1,40}\*\*/.test(body)) mdHits.push("**굵게**");
+    if (/^#{1,6}\s+/m.test(body)) mdHits.push("## 제목");
+    if (/`[^`\n]{1,40}`/.test(body)) mdHits.push("`코드`");
+    if (/^>\s+/m.test(body)) mdHits.push("> 인용");
+    if (mdHits.length === 0) { score += 15; items.push(["ok", "마크다운 기호 노출 없음"]); }
+    else { items.push(["bad", `마크다운 기호 검출: ${mdHits.join(", ")} (미노출 위험)`]); }
+
+    const chits = COMMERCIAL_WORDS.filter((w) => body.includes(w));
+    if (chits.length === 0) { score += 10; items.push(["ok", "상업성·금칙어 미검출"]); }
+    else { score += 4; items.push(["warn", `상업성 주의어: ${chits.join(", ")} → 정보형으로 순화`]); }
+
+    const tail = body.slice(-200);
+    if (tail.includes("?") || /댓글|공감|어떠신가요/.test(tail)) {
+      score += 10;
+      items.push(["ok", "말미 댓글·공감 유도 질문 포함"]);
+    } else {
+      items.push(["warn", "글 말미에 댓글·공감 유도 질문 1줄 추가 권장"]);
+    }
+
+    kws.forEach((kw) => {
+      const cnt = body.split(kw).length - 1;
+      const tCnt = title.split(kw).length - 1;
+      if (cnt >= 3 && cnt <= 10) items.push(["ok", `키워드 ‘${kw}’ 본문 ${cnt}회 · 제목 ${tCnt}회 (적정)`]);
+      else if (cnt < 3) items.push(["warn", `키워드 ‘${kw}’ 본문 ${cnt}회 → 3~7회 자연 분산 권장`]);
+      else items.push(["bad", `키워드 ‘${kw}’ 본문 ${cnt}회 (과다 반복 주의)`]);
+    });
+
+    $("draftResult").innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
+        <div class="stat-tile" style="display:flex;justify-content:space-between;align-items:center">
+          <span class="lbl" style="font-size:13.5px;font-weight:600">예상 SEO 적합도</span>
+          <span class="val" style="font-size:24px">${Math.min(100, score)}점</span>
+        </div>
+        <div class="chk-list">
+          ${items.map(([t, m]) => `<div class="chk-item ${t}">${esc(m)}</div>`).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  /* ---------- 이벤트 연결 ---------- */
+  $("searchForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    fetchBlog($("blogInput").value, false);
+  });
+  $("checkPageBtn").addEventListener("click", checkCurrentPage);
+  $("goGrowthBtn").addEventListener("click", () => {
+    switchTab("growth");
+    const tabs = document.querySelector(".tabs");
+    if (tabs && tabs.scrollIntoView) tabs.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("saveFavBtn").addEventListener("click", () => {
+    if (!currentBlog) return;
+    try { localStorage.setItem(FAV_PREFIX + currentBlog.blog_id, "1"); } catch (e) {}
+    renderFavChips();
+    $("saveFavBtn").textContent = "저장됨";
+    setTimeout(() => { $("saveFavBtn").textContent = "즐겨찾기 저장"; }, 1400);
+  });
+  $("filterRow").querySelectorAll("[data-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentFilter = btn.dataset.filter;
+      $("filterRow").querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+      renderPosts();
+    });
+  });
+  document.querySelectorAll(".tab").forEach((t) => {
+    t.addEventListener("click", () => {
+      const name = t.dataset.tab;
+      const activeHash = (location.hash || "").replace(/^#/, "");
+      if (name === "guide" && GUIDE_IDS.includes(activeHash)) {
+        try { history.replaceState(null, "", location.pathname + location.search + "#guide"); } catch (e) { location.hash = "guide"; }
+        showGuideView("");
+      }
+      switchTab(name);
+    });
+  });
+  $("reanalyzeBtn").addEventListener("click", () => {
+    if (selectedPost) analyzePost(selectedPost.log_no, $("kwInput").value);
+  });
+  ["draftTitle", "draftKw", "draftBody", "draftImgs"].forEach((id) => {
+    $(id).addEventListener("input", runDraftCheck);
+  });
+  document.querySelectorAll("[data-guide-back]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (location.hash && location.hash !== "#guide") {
+        location.hash = "guide";
+      } else {
+        showGuideView("");
+      }
+    });
+  });
+  window.addEventListener("hashchange", syncGuideFromHash);
+
+  /* ---------- 첫 화면: 기본 블로그 없음, 빈 검색 안내에서 시작 ---------- */
+  renderFavChips();
+  syncGuideFromHash();
+  renderTierUI();
+  renderMissions();
+  let missionDay = kstDateStr(0);
+  setInterval(() => {
+    const d = kstDateStr(0);
+    if (d !== missionDay) { missionDay = d; renderMissions(); }
+  }, 30000);
+  const params = new URLSearchParams(location.search);
+  const queryId = params.get("id");
+  if (queryId) {
+    $("blogInput").value = queryId;
+    fetchBlog(queryId, false);
+  }
+})();
+</script>
+</body>
+</html>
