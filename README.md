@@ -1,7 +1,9 @@
 # 블로그 레이더 — 수익형 공개 웹 패키지
 
-네이버 블로그 아이디만 입력하면 최신 글 20개씩 **노출중 · 색인대기 · 미노출** 상태를 점검하고,
-본문 분량 · 이미지 · 키워드 빈도 · 마크다운 기호 · D.I.A.+ 지표까지 무료로 진단하는 공개 웹사이트 패키지입니다.
+**네이버 블로그 · 티스토리 · 기타 웹(RSS/Atom) 블로그**를 주소나 아이디로 입력하면 최신 글 20개씩 **노출중 · 색인대기 · 미노출** 상태를 점검하고,
+네이버 블로그는 네이버 블로그 레이더 100점(분량 · 이미지 · 키워드 · 마크다운 기호 · D.I.A.+), 티스토리 · 웹 블로그는 구글·다음 SEO 100점(제목 · 분량 · 문서 구조 · 링크·신뢰 · 이미지·메타 · 리치 스니펫·최신성)으로 무료 진단하는 공개 웹사이트 패키지입니다.
+
+- 지원 플랫폼: `자동 감지` · `네이버`(`blog.naver.com/<id>` 또는 아이디) · `티스토리`(`<name>.tistory.com`, `/rss`) · `기타 웹(RSS)`(blogger · WordPress 등 RSS/Atom 피드 자동 탐색)
 
 - 프론트엔드: `public/` 정적 파일 (HTML · CSS · 바닐라 JS, 다크 모드 대응)
 - 백엔드: `api/index.py` (Flask, Vercel 서버리스 / Render·로컬 gunicorn 겸용)
@@ -16,7 +18,7 @@
 ```
 deploy/blog-radar-web/
 ├─ api/
-│  └─ index.py          # Flask API (/api/blog, /api/posts, /api/check-index, /api/post, /api/health) + 정적 서빙
+│  └─ index.py          # Flask API (/api/blog, /api/posts, /api/check-index, /api/post, /api/health — 네이버·티스토리·웹 RSS 멀티플랫폼) + 정적 서빙
 ├─ public/
 │  ├─ index.html        # 메인 웹앱 (AD_CONFIG · 5개 탭 · 가이드 칼럼 11편 · 등급 로드맵 · 일일 미션)
 │  ├─ about.html        # 서비스 소개
@@ -168,12 +170,15 @@ window.AD_CONFIG = {
 | 메서드 | 경로 | 설명 |
 | --- | --- | --- |
 | GET | `/api/health` | 상태 확인 (`{"ok": true, "service": "blog-radar"}`) |
-| GET | `/api/blog?id=<블로그ID 또는 주소>` | 블로그 개요·카테고리 집중도·제목 키워드 + 1페이지(20개) 글 목록 + `grade`·`grade_tier`(1~10)·`grade_name`·`percentile`. `&force=1` 로 캐시 무시 |
-| GET | `/api/posts?id=<블로그ID>&page=<페이지>` | 해당 페이지 글 20개 (`PostTitleListAsync.naver` 기반 전체 페이지네이션) |
-| POST | `/api/check-index` | `{ "blog_id": "...", "items": [{ "log_no", "title", "is_fresh", "search_yn" }] }` 최대 5개씩 → `{ "results": { "<log_no>": { "status": "노출중\|색인대기\|미노출", "rank", "note" } } }` |
-| GET | `/api/post?blog_id=<ID>&log_no=<번호>&kw=<키워드>` | 개별 글 본문 정밀진단 (분량·이미지·인용구·마크다운·키워드·SEO/D.I.A.+ 점수·`grade_tier`·`grade_name`) |
+| GET | `/api/blog?id=<주소 또는 아이디>&platform=<auto\|naver\|tistory\|web>` | 블로그 개요·카테고리 집중도·제목 키워드 + 1페이지(20개) 글 목록 + `platform` · `seo_profile`(`naver`\|`google_daum`) · `grade`·`grade_tier`(1~10)·`grade_name`·`percentile`. `&force=1` 로 캐시 무시 |
+| GET | `/api/posts?id=<주소 또는 아이디>&platform=<...>&page=<페이지>` | 해당 페이지 글 20개 (네이버는 `PostTitleListAsync.naver`, 티스토리·웹은 RSS/Atom 피드 항목을 20개씩 페이지네이션) |
+| POST | `/api/check-index` | `{ "blog_id": "...", "platform": "...", "items": [{ "log_no", "title", "url", "ts", "is_fresh", "search_yn" }] }` 최대 5개씩 → `{ "results": { "<log_no>": { "status": "노출중\|색인대기\|미노출", "rank", "note" } } }` |
+| GET | `/api/post?blog_id=<ID>&log_no=<번호>&platform=<...>&url=<글주소>&kw=<키워드>` | 개별 글 본문 정밀진단. 네이버는 네이버 블로그 레이더 100점(`seo_profile: "naver"`), 티스토리·웹은 실제 글 HTML을 읽어 구글·다음 SEO 100점(`seo_profile: "google_daum"`, `categories` · `checks` · `fixes` · `total_score`) |
 
 - 상태 표기는 `노출중` · `색인대기` · `미노출` 세 가지로만 반환합니다.
+- 티스토리 · 웹 블로그 조회는 공인 호스트 · 표준 포트(80/443)만 허용하는 SSRF 가드(`_validate_public_url` · `_safe_get`)를 거칩니다. 내부 IP · localhost · 사설 주소는 400으로 거부됩니다.
+- 웹 블로그(`web`)는 입력 주소의 홈페이지 HTML에서 `<link rel="alternate" type="application/rss+xml|atom+xml">` 를 찾고, 없으면 `/rss`, `/rss.xml`, `/feed`, `/atom.xml`, `/feeds/posts/default?alt=rss` 등 일반 경로를 차례로 살펴봅니다.
+- 티스토리 RSS는 최신 글 일부(보통 10개 내외)만 제공되므로 목록·개요 수치도 피드에 공개된 글을 기준으로 집계합니다.
 - 응답은 SQLite 캐시로 잠시 저장됩니다 (글 목록 3분, 블로그 개요 5분, 노출 검사 10분).
 - 공개 서버 보호를 위해 IP 기준 속도 제한이 있습니다 (`/api/blog` 60회/분, `/api/posts` 120회/분, `/api/check-index` 60회/분, `/api/post` 60회/분). 테스트 중에는 환경 변수 `RATE_LIMIT_DISABLED=1` 로 끌 수 있습니다.
 - 환경 변수: `DATA_DIR` (캐시 폴더), `RATE_LIMIT_DISABLED=1` (속도 제한 해제), `PORT` (로컬 실행 포트)
@@ -186,4 +191,4 @@ window.AD_CONFIG = {
 - 공개된 블로그 정보만 조회하며, 블로그 로그인 정보나 비밀번호를 요구하지 않습니다.
 - 외부 사이트 언급·외부 링크는 사이트 어디에도 넣지 않았습니다. 가이드 · 칼럼 콘텐츠를 수정할 때에도 다른 블로그 분석 사이트 이름이나 외부 링크를 넣지 마세요.
 - 개인 이름 · 핸들 · 이메일 같은 개인정보는 포함되어 있지 않습니다. 문의처 등 운영 정보는 `privacy.html` · `terms.html` 의 대괄호 자리표시자를 실제 값으로 교체해 사용하세요.
-- 네이버의 글 목록·RSS·검색 결과 구조가 바뀌면 일부 API가 동작하지 않을 수 있습니다. 그 경우 `api/index.py` 의 조회부를 최신 구조에 맞게 조정하세요.
+- 네이버 · 티스토리 등 플랫폼의 글 목록·RSS·검색 결과 구조가 바뀌면 일부 API가 동작하지 않을 수 있습니다. 그 경우 `api/index.py` 의 조회부를 최신 구조에 맞게 조정하세요.
