@@ -27,7 +27,7 @@ deploy/blog-radar-web/
 │  ├─ pages.css         # 소개/약관 페이지 공용 스타일
 │  ├─ robots.txt
 │  ├─ sitemap.xml
-│  ├─ ads.txt           # 애드센스 게시자 ID 자리 (승인 후 교체)
+│  ├─ ads.txt           # 애드센스 게시자 ID
 │  ├─ favicon.svg
 │  └─ og-cover.png      # SNS 공유 미리보기 이미지 (1200×630)
 ├─ requirements.txt     # Flask>=3.0, requests>=2.31, gunicorn>=21.2
@@ -100,21 +100,22 @@ git push -u origin main
 
 ---
 
-## 4. 배포 직후 필수 교체 체크리스트
+## 4. 배포 도메인 · 운영 정보 반영 현황
 
-아래 파일들에 들어 있는 `your-domain.example` 을 **내 실제 도메인**으로 모두 바꿔 주세요.
+공개 주소는 `https://blog-radar-tau.vercel.app` 이며, 아래 값들은 이미 각 파일에 반영되어 있습니다.
 
-| 파일 | 바꿀 내용 |
+| 파일 | 반영된 내용 |
 | --- | --- |
-| `public/index.html` | `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image` |
+| `public/index.html` | `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image` → `https://blog-radar-tau.vercel.app`, Google Search Console 소유권 확인 메타 태그 |
 | `public/about.html` | `canonical`, `og:url`, `og:image` |
-| `public/privacy.html` | `canonical`, `og:url`, `og:image`, 문의처 `[운영자 이메일]` |
-| `public/terms.html` | `canonical`, `og:url`, `og:image`, 문의처 `[운영자 이메일]` |
-| `public/robots.txt` | `Sitemap:` 주소 |
-| `public/sitemap.xml` | 모든 `<loc>` 주소 |
-| `public/ads.txt` | 애드센스 승인 후 `pub-0000000000000000` 을 본인 게시자 ID로 (미사용 시 파일 삭제) |
+| `public/privacy.html` | `canonical`, `og:url`, `og:image`, 문의처 `jongcheon2861@gmail.com` |
+| `public/terms.html` | `canonical`, `og:url`, `og:image`, 문의처 `jongcheon2861@gmail.com` |
+| `public/robots.txt` | `Sitemap: https://blog-radar-tau.vercel.app/sitemap.xml` |
+| `public/sitemap.xml` | 모든 `<loc>` → `https://blog-radar-tau.vercel.app/...` |
+| `public/ads.txt` | 애드센스 게시자 ID `pub-4409875039737384` |
 
-배포 후에는 검색 서비스의 웹마스터 도구에 사이트를 등록하고 `https://<도메인>/sitemap.xml` 을 제출하면 색인이 빨라집니다.
+도메인을 바꿀 때는 위 파일들에서 `blog-radar-tau.vercel.app` 을 새 도메인으로 모두 바꿔 주세요.
+배포 후에는 검색 서비스의 웹마스터 도구에 사이트를 등록하고 `https://blog-radar-tau.vercel.app/sitemap.xml` 을 제출하면 색인이 빨라집니다.
 
 ---
 
@@ -190,5 +191,5 @@ window.AD_CONFIG = {
 - 블로그 레이더는 **네이버와 무관한 비공식 진단 도구**입니다. 노출 상태와 점수·등급은 공개 정보와 검색 결과를 바탕으로 한 참고용 추정치이며 공식 지표가 아닙니다.
 - 공개된 블로그 정보만 조회하며, 블로그 로그인 정보나 비밀번호를 요구하지 않습니다.
 - 외부 사이트 언급·외부 링크는 사이트 어디에도 넣지 않았습니다. 가이드 · 칼럼 콘텐츠를 수정할 때에도 다른 블로그 분석 사이트 이름이나 외부 링크를 넣지 마세요.
-- 개인 이름 · 핸들 · 이메일 같은 개인정보는 포함되어 있지 않습니다. 문의처 등 운영 정보는 `privacy.html` · `terms.html` 의 대괄호 자리표시자를 실제 값으로 교체해 사용하세요.
+- 개인 이름 · 핸들 같은 개인정보는 포함되어 있지 않으며, 운영 문의처는 `jongcheon2861@gmail.com` 입니다 (`privacy.html` · `terms.html`).
 - 네이버 · 티스토리 등 플랫폼의 글 목록·RSS·검색 결과 구조가 바뀌면 일부 API가 동작하지 않을 수 있습니다. 그 경우 `api/index.py` 의 조회부를 최신 구조에 맞게 조정하세요.
