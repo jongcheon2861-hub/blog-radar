@@ -685,8 +685,8 @@ def analyze_post_content(blog_id: str, log_no: str, target_kw: str = "") -> dict
     )
     text_heading_count = 0
     for b in re.findall(r'<p[^>]+class="[^"]*se-text-paragraph[^"]*"[^>]*>([\s\S]*?)</p>', body_without_quotes):
-        t = _strip_tags(b).strip()
-        if not t or len(t) > 48:
+        t = re.sub(r"[\u200b\u200c\u200d\ufeff\xa0]", "", _strip_tags(b)).strip()
+        if not t or len(t) < 2 or len(t) > 48:
             continue
         is_large = bool(re.search(r"se-fs-fs(?:19|24|28|30|32|34|38)\b", b))
         is_marker = bool(re.match(r"^(?:[■▶●◆▪▸✅💡📌]|Q\d*\.|\d+[\.\)]\s+)", t))
