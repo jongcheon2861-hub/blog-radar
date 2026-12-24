@@ -666,7 +666,41 @@ def analyze_post_content(blog_id: str, log_no: str, target_kw: str = "") -> dict
     if img_count == 0:
         img_count = len(re.findall(r"postfiles\.pstatic\.net|blogfiles\.pstatic\.net", body_html))
     video_count = len(re.findall(r"se-video|se-material-video", body_html))
-    quote_count = len(re.findall(r"se-quotation", body_html))
+    # 인용구 + 소제목(SmartEditor ONE 컴포넌트·텍스트형 소제목) 통합 인식
+    real_quote_count = len(re.findall(r'<div[^>]+class="[^"]*\bse-component\s+se-quotation\b[^"]*"', body_html))
+    if real_quote_count == 0:
+        real_quote_count = len(re.findall(r'<blockquote\b[^>]*class="[^"]*\bse-quotation-container\b[^"]*"', body_html))
+    if real_quote_count == 0:
+        real_quote_count = len(re.findall(r"<blockquote\b", body_html, flags=re.I))
+
+    se_section_titles = len(re.findall(r'<div[^>]+class="[^"]*\bse-component\s+se-sectionTitle\b[^"]*"', body_html))
+    html_headings = len(re.findall(r"<h[2-4]\b", body_html, flags=re.I))
+    section_title_count = se_section_titles + html_headings
+
+    # 일반 본문에서 '■ 소제목' 또는 큰 폰트(fs19/fs24/fs28) 단독 줄 소제목 보조 인식 (인용구/소제목 컴포넌트 중복 제외)
+    body_without_quotes = re.sub(
+        r'<div[^>]+class="[^"]*\bse-component\s+(?:se-quotation|se-sectionTitle)\b[^"]*"[\s\S]*?(?=<div[^>]+class="[^"]*\bse-component\b|$)',
+        "",
+        body_html,
+    )
+    text_heading_count = 0
+    for b in re.findall(r'<p[^>]+class="[^"]*se-text-paragraph[^"]*"[^>]*>([\s\S]*?)</p>', body_without_quotes):
+        t = _strip_tags(b).strip()
+        if not t or len(t) > 48:
+            continue
+        is_large = bool(re.search(r"se-fs-fs(?:19|24|28|30|32|34|38)\b", b))
+        is_marker = bool(re.match(r"^(?:[■▶●◆▪▸✅💡📌]|Q\d*\.|\d+[\.\)]\s+)", t))
+        if (is_large or is_marker) and not t.endswith(("다.", "요.", "음.")):
+            text_heading_count += 1
+    if section_title_count == 0 and text_heading_count == 0:
+        plain_tmp = _strip_tags(body_without_quotes)
+        for ln in plain_tmp.splitlines():
+            s = ln.strip()
+            if 3 <= len(s) <= 44 and re.match(r"^[■▶●◆▪▸✅💡📌]\s*\S", s) and not s.endswith(("다.", "요.")):
+                text_heading_count += 1
+
+    heading_total = section_title_count + text_heading_count
+    quote_count = real_quote_count + heading_total
     table_count = len(re.findall(r"se-table", body_html))
 
     p_blocks = re.findall(r'class="se-text-paragraph[^"]*"[^>]*>([\s\S]*?)</p>', body_html)
